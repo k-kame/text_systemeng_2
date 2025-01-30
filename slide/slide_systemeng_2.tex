@@ -1,0 +1,151 @@
+%%%　5M　システム工学　スライド
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%　添田，システム工学の基礎と演習，日新出版
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper, landscape, uplatex]{jsarticle}% < uplatex
+% \documentclass[a4paper, landscape]{jsarticle}% < platex
+% \documentclass[ja=standard,xelatex]{bxjsarticle}
+ % スライド用設定（divoutではmenuのpaper->landscapeにする）
+\setlength{\topmargin}{-20mm}
+\setlength{\oddsidemargin}{-10mm}
+\setlength{\evensidemargin}{-10mm}
+\setlength{\textwidth}{250mm}
+\setlength{\textheight}{180mm}
+\setlength{\baselineskip}{20mm}
+
+\usepackage{makeidx}  % 索引作成のため
+\usepackage[dvipdfmx]{graphicx, color, hyperref} % png 形式の図版取り込み
+\usepackage{float}    % フロートのオプションに 'H' を使用するため
+\usepackage{mathchm2}
+\usepackage{verbatim} % comment 環境を使用するため
+\usepackage{shorttoc} % for multi tableofcontents
+% 以下3行で\section \subsection環境内の文字を変更する
+\usepackage{titlesec}
+\titleformat*{\section}{\huge\bfseries}
+\titleformat*{\subsection}{\huge\bfseries}
+\titleformat*{\subsubsection}{\huge\bfseries}
+% Hyperlink の設定
+% \usepackage[dvipdfmx]{hyperref}
+\usepackage{pxjahyper} % (u)pLaTeXのときのみかく
+\hypersetup{%
+ setpagesize=false,%
+ bookmarks=true,%
+ bookmarksdepth=tocdepth,%
+ bookmarksnumbered=true,%
+ colorlinks=false,%
+ pdftitle={},%
+ pdfsubject={},%
+ pdfauthor={},%
+ pdfkeywords={}}
+ 
+ % 以下2行で全体の改行幅を調整
+\usepackage{setspace}
+\setstretch{1.2}
+
+\usepackage{kame}
+\usepackage{color}	% required for `\textcolor' (yatex added)
+% \usepackage{here}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amssymb}
+
+\makeindex\newpage
+%%%==================================================
+%%%==================================================
+%%%==================================================
+%%% online用／offline用の切り替え
+\newif\ifonline
+\onlinetrue
+% \onlinefalse
+%%% 問題解答表示／非表示の切り替え
+\newif\ifshowsolve
+\showsolvetrue
+
+%%% tableofcontens の一部を途中に出力する package shorttoc の指定
+\renewcommand*\contentsname{目次}
+
+%%%==================================================
+%%%==================================================
+\begin{document}
+\huge % スライド用
+%オンライン／オフライン
+\ifonline ［オンライン用テキスト］ \else ［オフライン用テキスト］ \fi
+% 問題解答表示／非表示
+\ifshowsolve ［解答表示］ \else ［解答非表示］ \fi
+% 
+［\today 版］
+\setcounter{tocdepth}{3}
+{\small \tableofcontents}\newpage
+%%%================================================== 
+
+
+% ［W1］
+\input{00_note}\newpage
+
+% 第１章 システム工学の基本概念 （２６ページ）
+% \input{01_concept}\newpage
+
+% 第２章 システムの最適化法 （４５ページ）
+% \input{02_optimization.tex}\newpage
+
+% 第３章 システムの待ち行列の理論 （２４ページ）
+% \input{03_queuetheory.tex}\newpage
+
+% 第４章 システムの信頼性・保全性・安全性 （３０ページ）
+% \input{04_reliability.tex}\newpage
+
+% 第５章 動的モデル解析 （３５ページ）
+% \input{05_alysis.tex}\newpage
+
+%%%==================================================
+\end{document}
+
+%%%--------------------
+\newpage\subsubsection*{課題：}
+%%%--------------------
+%%% 設問＞＞＞
+
+大問
+
+\begin{enumerate}
+    \item 小問
+    \item 小問
+    \item 小問
+\end{enumerate}
+
+図表
+
+%%% 解答例：
+\ifshowsolve
+\sep
+\topic{解答例}
+%%%-----
+\begin{enumerate}
+    \item 小問
+    \item 小問
+    \item 小問
+\end{enumerate}
+%%%-----
+\fi
+%%%-----
+%%% 設問＜＜＜
+%%%--------------------
+
+%%%--------------------
+% table-minipage format
+%%%--------------------
+\begin{minipage}{270mm}
+    \begin{tabular}{cl}
+        \begin{minipage}{135mm}
+            \begin{itemize}
+                \item left
+            \end{itemize}
+        \end{minipage}    
+        &
+        \begin{minipage}{135mm}
+        \begin{itemize}
+            \item right
+        \end{itemize}
+        \end{minipage}
+    \end{tabular}   
+\end{minipage}

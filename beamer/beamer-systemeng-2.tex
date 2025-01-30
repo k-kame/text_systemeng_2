@@ -1,0 +1,56 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{luatexja}
+\usepackage[ipaex]{luatexja-preset}
+
+\usetheme{Frankfurt}
+\usecolortheme{beaver}
+
+\title{LuaLaTeXとBeamerのサンプル}
+\author{発表者名}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%%%--------------------------------------------------
+\begin{frame}{目次}
+    \tableofcontents
+\end{frame}
+
+%%%--------------------------------------------------
+\section{はじめに}
+
+\begin{frame}{はじめに}
+    \begin{itemize}
+        \item<1-> これはLuaLaTeXとBeamerのサンプルです
+        \item<2-> オーバーレイ機能を使用しています
+        \item<3-> 日本語フォントにはIPAexを使用しています
+    \end{itemize}
+\end{frame}
+
+%%%--------------------------------------------------
+\section{数式の例}
+
+\begin{frame}{数式の例}
+    Beamerでは美しい数式表現が可能です：
+    \[
+    e^{i\pi} + 1 = 0
+    \]
+\end{frame}
+
+%%%--------------------------------------------------
+\section{まとめ}
+
+\begin{frame}{まとめ}
+    \begin{itemize}
+        \item LuaLaTeXとBeamerの組み合わせは強力です
+        \item 日本語と英語を混在させやすい
+        \item プレゼンテーションの作成が効率的に行えます
+    \end{itemize}
+\end{frame}
+
+%%%--------------------------------------------------
+\end{document}

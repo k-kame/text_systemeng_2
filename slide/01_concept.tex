@@ -1,0 +1,463 @@
+% !TeX root = slide_systemeng.tex
+
+%%%==================================================
+\section{システム工学の役割［W1-3］}
+%%%--------------------------------------------------
+\subsection{システム工学とは何か［W1］}
+%%%--------------------------------------------------
+%%%--------------------
+\subsubsection{システムとは}
+%%%--------------------
+% \topic{システムの例}
+\begin{itemize}
+	\item 電力システム，通信ー，交通ー，経営ー，情報ー，\underline{流通ー}，機械ー，他には？
+	\item 「流通」と「流通システム」の違いとは？\\
+			{\centering
+			\frame{
+				\begin{minipage}{250mm}
+					\centering\vspace{1ex}
+					流通（漠然としたイメージ）\\
+					% $\downarrow$ \\
+					流通システム：サプライヤー $\rightarrow$ メーカー $\rightarrow$ 卸売 \vspace{1ex}$\rightarrow$ 小売 $\rightarrow$ 消費者
+				\end{minipage}
+			}}
+	\item つぎのような条件を満たすものをシステムと呼ぶ：\\
+			（１）二つ以上の要素から成り立っている，（２）要素間に相互作用がある，（３）全体として目的を持つ，（４）時間的に変化する（流れがある）
+	\item システム＝『対象を「切断」して「要素」に分解し，「要素の連なり」により\\「目的を達成する」もの』と捉える ← 特徴を掴み易い（解析，最適化しやすい）
+\end{itemize}
+
+\begin{figure*}[h]
+	\centering
+	% \framebox{\includegraphics[height=95mm]{./out/figs/fig_1_1_1_distributionsystem/fig_1_1_1_distributionsystem.png}}
+	% \framebox{\includegraphics[height=95mm]{./out/figs/fig_1_1_1_distributionsystem/fig_1_1_1_distributionsystem-1.png}}
+	\caption{システムとサブシステム}
+\end{figure*}
+
+
+%%%--------------------
+% \sep
+\newpage　\newpage
+\subsubsection{工学とは}
+%%%--------------------
+
+\topic{科学と工学は異なるものだが手法は似ている}
+
+\begin{description}
+	\item[■ 科学－分析] 自然界の\underline{知識を得る}こと／\underline{理解すること}を目的とする
+	\item[■ 工学－総合] 得た知識を利用して，\underline{願望を実現すること}を目的とする
+\end{description}
+
+\begin{description}
+	\item[■ 因果関係（図1・1）] システムは，入力，出力，因果関係として考えられる
+	\item[■ 分析（図1・2）] 対象に入力（既知）を与えた時の出力（未知）が予想できる（＝因果関係がわかる）
+	\item[■ 総合（図1・3）] 対象に入力（既知）を与えた時，目的とする出力（既知）を得るための因果関係をつくる（＝システムをつくる）
+\end{description}
+
+
+\sep
+
+{\bf（科学と技術が密になった例；科学技術）}
+1938:核分裂の発見（オットー・ハーンほか），
+1939:核分裂連鎖反応の確認（レオ・シラードほか），
+1942:マンハッタン計画（ロバート・オッペンハイマー），
+1945:トリニティ実験
+
+%%%--------------------
+\newpage
+\subsubsection{システム工学とは}
+%%%--------------------
+
+% \topic{目的}\vspace*{-2ex}
+\begin{enumerate}
+	\item 目的を持った人工的なシステムを対象とする＜＜＜？？？
+	\item 総合化のための学問
+	\begin{itemize}
+		\item システム（対象）を，科学・工学（技法）を用いて理解する
+		\item ある出力を生成するシステムを作り出す
+	\end{itemize}
+\end{enumerate}
+
+\topic{システム工学の体系（目次参照）}
+\begin{figure}[ht]
+	\centering
+	% \includegraphics[width=180mm]{out/figs/fig_process/fig_process.png}	
+\end{figure}
+
+\topic{システム工学はいつ生まれたか？}
+\begin{itemize}
+	\item 米主要大学では1960年代中頃からシステム工学の課程が組まれる
+	\item 1950年代：ICBM計画，1958年：NASA設置，1961年：アポロ計画開始\\
+			（プロジェクトの中で実戦経験を積んでシステム技術者になっていった）
+	\item 大規模かつ複雑なプロジェクトを実施する中から生まれた技術
+\end{itemize}
+
+%%%--------------------------------------------------
+\newpage
+\subsection{システム工学のおいたち［W2］}
+%%%--------------------------------------------------
+\topic{体系化の素材となった学問}
+\begin{description}
+	\item （１）オペレーションズリサーチ（OR）：軍事作戦の研究
+	\item （２）サイバネティクス：自動制御理論の前身
+	\item （３）情報理論：モデリングや信号処理の数学的基盤
+	\item （４）基礎数学：コンピューターの基本動作に関する数学的基盤
+	\item （５）信頼性理論：多数の要素からなる系の信頼性を評価し，信頼栓を担保して設計するための手法を提供
+	\item （６）コンピュータ科学：コンピューターの発展を科学的に
+\end{description}
+
+「現実の個々の問題に対処するために考案された考え方が，抽象化・統合化されてシステム工学の考え方になったと言うべきかもしれない」\footnote{渡辺ほか，新版システム工学とは何か，NHKブックス（1987）p.22, l.7}
+
+%%%--------------------
+% \sep
+\newpage
+\subsubsection{オペレーションズリサーチ（OR）}
+%%%--------------------
+\begin{itemize}
+	\item 複雑な事象における意思決定を支援するツール
+	\item 軍事作戦研究が発端（図\ref{fig:lanchester}　ランチェスターの法則参照）
+	\item 統計的モデル，アルゴリズムなどを利用して，計画を最適化する科学的技法
+	\item ORの手法を一般的にまとめると・・・（教科書 p.5）
+\end{itemize}
+
+\frame{\begin{minipage}{250mm}\vspace{1ex}
+	\topic{初期の研究例} ランチェスターの法則\footnote{F.W. Lanchester (1916). Aircraft in Warfare; The dawn of the fourth arm（戦闘における航空機－4番目の兵器の夜明け－）. Constable and Company Limited}（図1.4参照）
+	\begin{itemize}
+		\item WW1における戦力と結果の関係を研究　\\
+			～どう兵力を振れば，被害少／成果大にできるか～
+	\end{itemize}
+\begin{description}
+		\item[■ ランチェスターの一次法則]：1対1戦闘が前提（一騎打ち）
+			\begin{displaymath}
+				A_o - A_t = E( B_o - B_t )\hspace*{1em} \mbox{（損耗は一次式）}
+			\end{displaymath}
+		\item[■ ランチェスターの二次法則]：一人が多数に攻撃可能な戦闘が前提（近代戦）
+			\begin{displaymath}
+				A_o^2 - A_t^2 = E( B_o^2 - B_t^2 )\hspace*{1em} \mbox{（損耗は二次式）}
+			\end{displaymath}
+	\end{description}
+	　$\cdot_o$：初期兵員数，$\cdot_t$：時刻tにおける兵員数，E：武器性能比
+\vspace{1ex}\end{minipage}}
+
+\begin{figure}[ht]
+\caption{ランチェスターの法則}\label{fig:lanchester}
+\end{figure}
+
+\newpage
+
+%%%==================================================
+\newpage\subsubsection*{課題：ランチェスターの法則}
+%%%==================================================
+\topic{設問}
+%%%-----
+A国とB国の戦いにおいて，初期兵員が$A_o=100$，$B_o=50$のとき，B国が全滅するまで戦うとする．このとき，（１）1対1を前提とする場合（２）1対多を前提とする場合に，A国の残存兵員は何人か．ただし，両国の武器の性能は同じとする．
+% 
+（３）また，（２）において，損耗率を一割以内に抑えたいとき，A国の兵器は，B国に対し，何倍の性能を有する必要があるか．
+
+解答は，小数点一位まで求めること．ただし，人数については整数で答えること．
+
+%%% 解答：
+\sep \ifshowsolve\topic{解答}
+%%%-----
+\begin{enumerate}
+	\item ランチェスターの1次法則より，
+		\begin{equation*}
+			100 - A_t = 50 \rightarrow A_t = 50.
+		\end{equation*}
+		よって，A国の残存兵員数は50名．
+	%%% -----
+	\item ランチェスターの2次法則より，
+		\begin{equation*}
+			100^2 - A_t^2 = 50^2 \rightarrow A_t = \sqrt{100^2 - 50^2} = 86.602\cdots.
+		\end{equation*}
+		よって，A国の残存兵員数は87名．
+	%%% -----
+	\item ランチェスターの2次法則より，
+		\begin{equation*}
+			100^2 - 90^2 = 1/E \cdot 50^2 \rightarrow E = 50^2/(100^2 - 90^2) = 1.315\cdots.
+		\end{equation*}
+		よって，1.4倍．
+\end{enumerate}
+
+%%%-----
+\fi
+%%%-----
+
+%%%--------------------
+\newpage
+\subsubsection{サイバネティクス}
+%%%--------------------
+\begin{itemize}
+	\item  Norbert Wiener, Cybernetics (1948)
+	\item サイバネティクス＝「舵を取る人」の意．feedback が重要概念のひとつ【p.6 図1.5参照】
+	\item 「従来は無関係と思われていた機械・生物・社会などの領域が，抽象化するとひとつの理論で扱うことができる」という気付きを与え，境界領域を研究する機運が生まれた．
+\end{itemize}
+
+%%%--------------------
+\newpage
+\subsubsection{情報理論}
+%%%-------------------
+\begin{itemize}
+	\item Claude Elwood Shannon, A Mathematical Theory of Communication (1949)
+	\item 曖昧な概念「情報」を定量的に定義し，数学的に扱う理論を創始した．\\
+		（「p.7 l.4: 情報量とは～」の意味をよく考えてみよう）
+\end{itemize}
+\sep
+\topic{情報理論の一部}
+\begin{itemize}
+	\item 情報量の定義：事象Eが起こる確率を$P(E)$とする．Eが起こったことを知らされたときに受け取る情報量を$I(E)$を以下のように定義（起こりにくい事の情報量程値が大きくなる．対数にすることで$P(E)=0$にも意味を持たせる）
+			\begin{displaymath}
+				I(E) = \log \frac{1}{P(E)} = -\log P(E)
+			\end{displaymath}
+	\item 平均情報量（情報量の期待値）：（エントロピー）
+			\begin{displaymath}
+				H(P) = -\Sigma P(E) \log P(E) = \mbox{情報が得られる確率} \times \mbox{情報量}
+			\end{displaymath}
+\end{itemize}
+
+%%%==================================================
+\newpage\subsubsection*{課題：情報量の計算}
+%%%==================================================
+\topic{設問}
+%%%-----
+\begin{enumerate}
+	\item 「サイコロを振ったら偶数が出た」という情報の情報量を求めなさい．
+	\item 「サイコロを振ったら１が出た」という情報の情報量は，「サイコロを振ったら偶数が出た」という情報の情報量の何倍か求めなさい．
+\end{enumerate}
+ただし，答えは少数第一位までで求めること．
+
+%%% 解答：
+\sep \ifshowsolve\topic{解答}
+%%%-----
+\begin{enumerate}
+	\item $I(E) = -\log 1/2 = 0.30\cdots$. よって，情報量は0.3.
+% 
+	\item $I(E) = (-\log 1/6)/(-\log 1/2) = 2.58\cdots$. よって，2.6倍.
+\end{enumerate}
+%%%-----
+\fi
+%%%-----
+
+
+%%%--------------------
+\newpage
+\subsubsection{基礎数学}
+%%%--------------------
+\begin{itemize}
+	\item \href{https://www.ieice-hbkb.org/portal/doc_242.html}{Turing machine}：コンピュータの動作に関する基礎理論【参考\footnote{Turing, A. M., On Computable Numbers, with an Application to the Entscheidungs problem, Proceedings of the London Mathematical Society s2-42 (1): 230–265 (1937).}\footnote{電子情報通信学会，知識の森，チューリング機械，6群2編4章1節（2010）．}】
+	\item automaton：Turing machineの基礎となる数学的理論【参考\footnote{電子情報通信学会，知識の森，オートマトン，6群2編2章1節（2010）．}】
+\end{itemize}
+
+%%%--------------------
+% \newpage
+\subsubsection{信頼性理論【参照 p.9 図1.8．詳細はp.105~】}
+%%%--------------------
+\begin{itemize}
+	\item 多数の要素からなるシステムの信頼性評価，信頼性を担保する設計手法を提供
+	\item 例：直列システムと並列システムの信頼度【p.107, 3.4.2, 3.4.2】\\
+		部品の信頼度（reliability）が$R_i$ ($i=1,2,\cdots, N$)と表される系のシステム全体の信頼度$R$（故障しない確率）は，
+		\begin{eqnarray*}
+			\rm{直列システム：} && R = R_1 \times R_2 \times \cdots R_N (= 0.81)\\ 
+			\rm{並列システム：} && R = 1-(1-R_1) \times (1-R_2) \times \cdots \times (1-R_N) (= 0.99)
+		\end{eqnarray*}
+		と，同じ信頼度の部品から構成されていても，系としての信頼度は異なる
+		（数値は，$R_i=0.9$, $N=2$とした場合の信頼度）．
+\end{itemize}
+
+%%%--------------------
+% \newpage
+\subsubsection{コンピュータ科学}
+%%%--------------------
+\begin{itemize}
+	\item システム工学において，コンピューターが道具として重要という観点から挙げられている．本講義では触れない．
+\end{itemize}
+
+% \end{document}
+%%%--------------------------------------------------
+\newpage
+\subsection{システムのライフサイクルとシステム工学の技法［W3］}
+%%%--------------------------------------------------
+%%%--------------------
+\subsubsection{ライフサイクルとは何か}
+%%%--------------------
+商品が世に出てから消滅するまでの課程を，人間の一生になぞらえて呼んだもの
+\begin{itemize}
+	\item 商品のライフサイクル（導入－成長－成熟－衰退）【p.10図1.9】
+	\item システムのライフサイクル（開発－利用－評価）
+	\begin{itemize}
+		\item デミングサークルが基本【p.11図1.10】
+		\item ルビンによるコンピュータシステムのライフサイクル【p.11図1.11】
+		\item ベンジャミンによる情報システムのライフサイクル【p.11図1.12】
+	\end{itemize}
+\end{itemize}
+
+% -----
+\topic{「ライフサイクル」と「コスト」と「リスク」}
+\begin{itemize}
+	\item 「初期の段階ほど計画や設計の失敗によって，大きな損害を招く恐れがある」\\
+	（【p.12図1.13】参照（時間は【p.11図1.12】に対応）．
+	\item 【p.12図1.14】のように予算を管理し，開発前に問題を潰せば損害を受けにくい
+\end{itemize}
+\begin{center}
+	{\bf 上記の認識の上で，問題が起きない開発運用体系を定めるのが，システム工学}\\
+	{\bf 「計画／設計／開発／運用・評価」からなる}
+\end{center}
+
+%%%--------------------
+% \newpage
+\subsubsection{システムの計画}
+%%%--------------------
+\topic{何をするのか}
+
+\begin{itemize}
+	\item ルビンのシステムライフサイクル【p.11図1.11】との対応
+	\begin{itemize}
+		\item (1)問題の提示とニーズの把握(2)予備検討(3)システム設計（ロジカル設計）
+	\end{itemize}
+	\item 「2. システムの計画」の目次と照らし合わせ，詳細は後で説明
+\end{itemize}
+
+\topic{手順／手法}
+
+\begin{figure}[ht]
+	\centering
+	% \includegraphics*[width=240mm]{out/figs/fig_1_3_2_systemplanning/fig_1_3_2_systemplanning.png}
+	\caption{システムの計画}
+\end{figure}
+
+%%%--------------------
+\newpage
+\subsubsection{システムの設計}
+%%%--------------------
+\topic{何をするのか}
+
+\begin{itemize}
+	\item ルビンのシステムライフサイクル【p.11 図 1.11】との対応
+	\begin{itemize}
+		\item (4)システム設計（フィジカル設計）
+	\end{itemize}
+	\item 「計画」で決定した\underline{システムの入出力関係}から，\underline{これを実現する内部構造}を考案
+\end{itemize}
+
+\topic{考慮すべきこと／手法}
+\begin{itemize}
+	\item シミュレーション：「あるシステムからどのような出力が得られるか」を事前に調べる方法≠コンピュータシミュレーション
+	\item 最適化設計：ORから発展したものが多い，線形計画法
+	\item 信頼性設計：信頼性理論で解説（モジュール化，モジュールごとの設計・開発・テスト）
+\end{itemize}
+
+%%%--------------------
+\newpage
+\subsubsection{システムの開発}
+%%%--------------------
+\topic{何をするのか}
+
+\begin{itemize}
+	\item ルビンのシステムライフサイクル【p.11 図 1.11】との対応
+	\begin{itemize}
+		\item (4)プログラミング
+	\end{itemize}
+	\item H/W：設計図に基づき物を作る／S/W：コーディング
+\end{itemize}
+
+\topic{考慮すべきこと／手法}
+\begin{itemize}
+	\item スケジューリング：PERT（パート）, FAMES（フェイム），ガントチャート，バーチャート
+\end{itemize}
+
+%%%--------------------
+\newpage
+\subsubsection{システムの運用管理と評価}
+%%%--------------------
+\topic{何をするのか}
+
+\begin{itemize}
+	\item ルビンのシステムライフサイクル【p.11 図 1.11】との対応
+	\begin{itemize}
+		\item (5)実施と運用
+	\end{itemize}
+\end{itemize}
+
+\topic{考慮すべきこと／手法}
+\begin{itemize}
+	\item 教育訓練：CAI，ゲーミング
+	\item 診断と改善：システムの運用中に，稼働状況を診断して改善をはかる
+	\item 事後評価：開発経験をつぎのシステムに生かす
+\end{itemize}
+
+%%%--------------------
+\newpage\subsubsection*{課題：システムのライフサイクル}
+%%%--------------------
+%%% 設問＞＞＞
+\begin{enumerate}
+	% \item 8)製品のライフサイクルは，販売量の17)時期的な変化によって特徴づけられ，12)導入期，16)成長期，3)成熟期，4)衰退期の四段階に分けられる．
+	\item \brank{A}のライフサイクルは，販売量の\brank{B}的な変化によって特徴づけられ，\brank{C}期，\brank{D}期，\brank{E}期，\brank{F}期の四段階に分けられる．
+	% \item 5)システムのライフサイクルは，2)デミングサークルが基本となり，7)計画，6)実行，10)評価の3ステップから成る．
+	\item \brank{G}のライフサイクルは，\brank{H}が基本となり，\brank{I}，\brank{J}，\brank{K}の3ステップから成る．
+	% \item 情報システムのライフサイクルについては，14)ルビンがライフサイクルを提案している．14)ルビンのサイクルでは，ロジカル設計でシステムの15)機能を定め，フィジカル設計で，システムの1)内部構造を設計する．これらは，11)ベンジャミンのシステムライフサイクルでは，それぞれ，システム9)仕様とシステム13)設計に該当する．
+	\item 情報システムのライフサイクルについては，\brank{L}がライフサイクルを提案している．\brank{L}のサイクルでは，ロジカル設計でシステムの\brank{M}を定め，フィジカル設計で，システムの\brank{N}を設計する．これらは，\brank{O}のシステムライフサイクルでは，それぞれ，システム\brank{P}とシステム\brank{Q}に該当する．
+\end{enumerate}
+% 
+\topic{選択肢}
+ 1) 内部構造 2) デミングサークル 3) 成熟 4) 衰退 5) システム 6) 実行 7) 計画 8) 製品 9) 仕様 10) 評価 11) ベンジャミン 12) 導入 13) 設計
+14) ルビン 15) 機能 16) 成長 17) 時期的
+
+%%% 解答例：
+\sep
+\ifshowsolve
+\topic{解答例}
+%%%-----
+\begin{itemize}
+	\item 8)製品のライフサイクルは，販売量の17)時期的な変化によって特徴づけられ，12)導入期，16)成長期，3)成熟期，4)衰退期の四段階に分けられる．
+	% \item \brank{A}のライフサイクルは，販売量の\brank{B}的な変化によって特徴づけられ，\brank{C}期，\brank{D}期，\brank{E}期，\brank{F}期の四段階に分けられる．
+	\item 5)システムのライフサイクルは，2)デミングサークルが基本となり，7)計画，6)実行，10)評価の3ステップから成る．
+	% \item \brank{G}のライフサイクルは，\brank{H}が基本となり，\brank{I}，\brank{J}，\brank{K}の3ステップから成る．
+	\item 情報システムのライフサイクルについては，14)ルビンがライフサイクルを提案している．14)ルビンのサイクルでは，ロジカル設計でシステムの15)機能を定め，フィジカル設計で，システムの1)内部構造を設計する．これらは，11)ベンジャミンのシステムライフサイクルでは，それぞれ，システム9)仕様とシステム13)設計に該当する．
+	% \item 情報システムのライフサイクルについては，\brank{L}がライフサイクルを提案している．\brank{L}のサイクルでは，ロジカル設計でシステムの\brank{M}を定め，フィジカル設計で，システムの\brank{N}を設計する．これらは，\brank{O}のシステムライフサイクルでは，それぞれ，システム\brank{P}とシステム\brank{Q}に該当する．
+\end{itemize}
+%%%-----
+\fi
+%%%-----
+%%% 設問＜＜＜
+%%%--------------------
+
+%%%--------------------
+\newpage\subsubsection*{課題：システムの計画・設計・開発・運用管理と評価}
+%%%--------------------
+%%% 設問＞＞＞
+\begin{enumerate}
+	\item システムの計画は，システムの\brank{A} を定義する段階であり，\brank{B}，\brank{C}，\brank{D}，\brank{E}，\brank{F}のステップから構成される．
+	% 
+	\item システムの設計は，システムの\brank{G}を定義する段階であり，\brank{H}や\brank{I}を評価しつつ実施する．
+	% 
+	\item システムの開発では，\brank{J}が重要視される．
+	% 
+	\item システムの運用に際しては，\brank{K}が必要とされる．また，\brank{L}して改善すること，開発経験を次の開発に活かすための\brank{M}などが重要である．
+\end{enumerate}
+% 
+\topic{選択肢}
+ 1) 評価 2) 予測 3) 稼働状況の監視 4) 分析 5) 内部構造 6) 関係者の教育訓練 7) 事前評価 8) 機能  9) 要件定義 10) 調査 11) 信頼性 12) スケジュール管理 13) 最適性 
+
+%%% 解答例：
+\sep
+\ifshowsolve
+\topic{解答例}
+%%%-----
+\begin{itemize}
+	\item システムの計画は，システムの\brank{A} 8) 機能を定義する段階であり，\brank{B} 10) 調査，\brank{C} 2) 予測，\brank{D} 7) 事前評価，\brank{E} 4) 分析，\brank{F} 9) 要件定義のステップから構成される．
+	% 
+	\item システムの設計は，システムの\brank{G} 5) 内部構造を定義する段階であり，\brank{H} 13) 最適性や\brank{I} 11) 信頼性を評価しつつ実施する．
+	% 
+	\item システムの開発では，\brank{J} 12) スケジュール管理が重要視される．
+	% 
+	\item システムの運用に際しては，\brank{K} 6) 関係者の教育訓練が必要とされる．また，\brank{L} 3) 稼働状況の監視して改善すること，開発経験を次の開発に活かすための\brank{M} 1) 評価などが重要である．
+\end{itemize}
+%%%-----
+\fi
+%%%-----
+%%% 設問＜＜＜
+%%%--------------------
+
+%%%--------------------------------------------------
+%%%--------------------------------------------------
+%%%--------------------------------------------------
+% \end{document}

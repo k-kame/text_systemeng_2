@@ -1,0 +1,126 @@
+%%
+%% This is file `kame.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% kame.dtx  (with options: `package')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from kame.sty.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file kame.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+\NeedsTeXFormat{pLaTeX2e}
+\ProvidesPackage{kame}[2004/11/13 v0.1 test version]
+
+% 
+
+% 記号／文字飾りの簡易化 --------------------------------------------------
+
+% 行列
+\newcommand{\T}{{\rm T}}
+\newcommand{\size}[1]{\in {\bf\rm R}^{#1}}
+
+\newcommand{\rspan}[1]{\mbox{span}_{\mbox{\scriptsize row}}\{#1\}}
+\newcommand{\cspan}[1]{\mbox{span}_{\mbox{\scriptsize col}}\{#1\}}
+\newcommand{\rank}[1]{\mbox{rank}\{#1\}}
+
+% 内積
+\newcommand{\iproduct}[2]{\langle #1 , #2 \rangle}
+
+% 微積分
+\newcommand{\dfrac}[2]{\displaystyle\frac{#1}{#2}}     % 
+
+% 演算子
+\newcommand{\LA}{\mathcal{L}}                          % Laplace Trans.
+\newcommand{\LAI}{\mathcal{L}^{-1}}                    % Laplace inverse Trans.
+\newcommand{\FU}{\mathcal{F}}                          % Fourier Trans.
+
+% 
+\usepackage{amssymb}
+\newcommand{\ngtrless}{\gtrless \hspace*{-1.em}/ \hspace*{1em}}
+
+% ラグランジュ関数
+\newcommand{\lagrangef}[0]{
+    \begin{displaymath}
+        \frac{d}{dt}\frac{\partial L}{\partial \dot{x}} - \frac{\partial L}{\partial x} + \frac{\partial f}{\partial \dot{x}} = F\,\, (並進) 
+    \end{displaymath}
+}
+
+\newcommand{\lagranget}[0]{
+    \begin{displaymath}
+        \frac{d}{dt}\frac{\partial L}{\partial \dot{\theta}} - \frac{\partial L}{\partial \theta} + \frac{\partial f}{\partial \dot{\theta}} = \tau\,\, (回転）
+    \end{displaymath}
+}
+
+% 文字飾り
+\newcommand{\tA}{\tilde{A}}
+\newcommand{\tb}{\tilde{b}}
+
+% レイアウト --------------------------------------------------
+
+% TeX 環境
+\newcommand{\ct}{\vspace*{0.2ex}\cr\vspace*{0.2ex}}
+
+\newcommand{\cmt}[1]{\noindent【#1】} % コメント
+
+% 表題など
+\newtheorem{example}{Example}[section]                % 例
+\newtheorem{define}{定義}[section]                    % 定義
+\newcommand{\topic}[1]{\vspace*{0.5em}{\bf\noindent\underline{ #1}:}} 
+
+% 注記など
+\newcommand{\note}[2]{\begin{description}\item[#1] #2 \end{description}}
+\newcommand{\sep}[0]{{\centering ------------------------------------------------------------------------\\}}
+\newcommand{\centerbox}[2]{\fbox{\begin{minipage}{#1}\begin{center} #2 \end{center}\end{minipage}}}
+
+% テスト用
+\newcommand{\brank}[1]{\framebox{\,\,#1\,\,}}
+
+\newcounter{brankNO}
+\newcommand{\addbrankNO}{\addtocounter{brankNO}{1}}
+\newcommand{\nbrank}{\framebox{\,\,\Alph{brankNO}\,\,}\addbrankNO}
+
+% ==================================================
+% ==================================================
+% ==================================================
+\def\eqnarray{%
+   \stepcounter{equation}%
+   \def\@currentlabel{\p@equation\theequation}%
+   \global\@eqnswtrue
+   \m@th
+   \global\@eqcnt\z@
+   \tabskip\@centering
+   \let\\\@eqncr
+   $$\everycr{}\halign to\displaywidth\bgroup
+       \hskip\@centering$\displaystyle\tabskip\z@skip{##}$\@eqnsel
+      &\global\@eqcnt\@ne \hfil$\displaystyle{{}##{}}$\hfil
+      &\global\@eqcnt\tw@ $\displaystyle{##}$\hfil\tabskip\@centering
+      &\global\@eqcnt\thr@@ \hb@xt@\z@\bgroup\hss##\egroup
+         \tabskip\z@skip
+      \cr}
+\font\bi = cmmib10 scaled\magstep{0}
+\long\def\@makecaption#1#2{{\small
+  \advance\leftskip1cm
+  \advance\rightskip1cm
+  \sbox\@tempboxa{#1: #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    #1: #2\par
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  }}
+\endinput
+%%
+%% End of file `kame.sty'.
