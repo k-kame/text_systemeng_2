@@ -6,21 +6,25 @@
 %%%--------------------------------------------------
 \subsection{システム}
 %%%--------------------------------------------------
-
 \begin{description}
     % \item[［ａ］システム]
-    \item[［ｂ］システムの定義]　
-        \begin{itemize}
-            \item （JIS）所定の任務を達成するために，選定され配列され，互いに関連して動作する一連のアイテムの組み合わせ
-            \item （本書）多くの異なった要素が／ある目的を達成するために／相互に関連しあい／全体では統一体として機能を発揮するもの
-        \end{itemize}
-        \begin{center}
-            \includegraphics[width=80mm]{../figs/fig-1-1.png}    
-        \end{center}
+    \item[［ｂ］システムの定義]　\\
+        \begin{tabular}{p{15cm}|p{5cm}}
+            \begin{itemize}
+                \item （JIS）所定の任務を達成するために，選定され配列され，互いに関連して動作する一連のアイテムの組み合わせ
+                \item （本書）多くの異なった要素が／ある目的を達成するために／相互に関連しあい／全体では統一体として機能を発揮するもの
+            \end{itemize}
+            &
+            \begin{center}
+                \includegraphics[width=80mm]{../figs/fig-1-1.png}    
+            \end{center}
+        \end{tabular}
     \item[［ｃ］システムの条件]　
         \begin{itemize}
             \item （１）多要素からなる（２）目的がある（３）要素間に関連がある（４）統一体としての機能がある
+            \item 自動車はシステム（エンジン，ブレーキ，操舵...），エンジンは？　道具と機械の関係に似ている？
         \end{itemize}
+        \newpage
     \item[［ｄ］システムの分類]　\\
         目的／性格／構成要素／機能など，様々な観点から分類される
         \begin{center}
@@ -54,7 +58,7 @@
         \begin{center}
             \includegraphics[width=100mm]{../figs/fig-1-3.png}
         \end{center}
-    \item[［ｄ］システム工学の特徴]要素の組み合わせ／全体のバランス／外部環境を検討／経済的・社会的観点からの評価
+    \item[［ｄ］システム工学の特徴]要素の組み合わせ／全体のバランス／外部環境を検討／経済的・社会的など多様な観点からの評価
     \newpage
     \item[［ｅ］システム開発の思考過程]　\\
         \begin{tabular}{p{15cm}|p{5cm}}
@@ -65,15 +69,18 @@
                 \end{itemize}
                 \item[（２）機能構造の決定]　
                 \begin{itemize}
-                    \item 必要な機能構造（要素）を検討
+                    \item 必要な機能構造（要素：サブシステム）を検討
+                    \item 各種（人員，費用，期間など）の制約条件を数量的に確立
                 \end{itemize}
                 \item[（３）システム設計]　
                 \begin{itemize}
-                    \item システムの詳細設計
+                    \item サブシステム最適化／組み合わせ最適化
+                    \item 評価（利益，生産量，費用，品質，性能など）
                 \end{itemize}
-                \item[（４）システム構成運用]　
+                \item[（４）システム構成\sout{運用}]　
                 \begin{itemize}
-                    \item 試作／性能・信頼度の測定／評価
+                    \item サブシステムの設計／試作／評価
+                    \item システムの組み立て／評価
                 \end{itemize}
             \end{description}
             &
@@ -81,58 +88,218 @@
             \includegraphics[width=100mm]{../figs/fig-1-4.png}
         \end{tabular}
     \newpage        
-    \item[［ｆ］システム工学の手順]
+    \item[［ｆ］システム工学の手順]　\\
+        \begin{tabular}{p{10cm}|p{10cm}}
+            \begin{description}
+                \item[i) 外部設計] システムの目的，必要性を明確にする／備えるべき機能を定量的に現す
+                \item[ii) 内部設計] 機能を実現する具体的内容を決定する
+                \item[iii) 運用] 試作／評価／製造・・・運用／保守
+            \end{description}
+            &
+            　% 空白が必要
+            \includegraphics[width=150mm]{../figs/fig-1-5.png}
+        \end{tabular}
 \end{description}
 
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-5.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-6.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-7.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-8.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-9.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-10.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-11.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-12.png}
-\end{center}
-\begin{center}
-\includegraphics[width=100mm]{../figs/fig-1-13.png}
-\end{center}
-
-
+% \begin{center}
+% \includegraphics[width=100mm]{../figs/fig-1-6.png}
+% \end{center}
+% \begin{center}
+% \includegraphics[width=100mm]{../figs/fig-1-7.png}
+% \end{center}
+% \begin{center}
+% \includegraphics[width=100mm]{../figs/fig-1-8.png}
+% \end{center}
+% \begin{center}
+% \includegraphics[width=100mm]{../figs/fig-1-9.png}
+% \end{center}
+% \begin{center}
+% \includegraphics[width=100mm]{../figs/fig-1-13.png}
+% \end{center}
 
 %%%--------------------------------------------------
-\subsection{システム工学の応用と展開}
+\newpage
+\subsection{システム工学の応用と展開（システム工学発展の背景）}
 %%%--------------------------------------------------
 
 \begin{description}
     \item[［ａ］生産システム]　
-    \begin{itemize}
-        \item （１）互換性
-        \item （２）フォードシステム
-        \item （３）オートメーション
-        \item （４）産業用ロボット
-        \item （５）工場の自動化
-        \item （６）工場の無人化
-        \item （７）コンピュータ総合生産システム
-    \end{itemize}
+    \begin{description}
+        \item[（１）互換性] 生産手段・生産方法が変質し，量産体制が確立された
+        \item[（２）フォードシステム] 高賃金・低価格の両立／コンベアライン方式による生産性の向上／労働の非人間化
+        \item[（３）オートメーション] 生産工程の自動化（自動工作機械／自動搬送機械／NC工作機械／マシニングセンタ）
+        \item[（４）産業用ロボット] UNIMATE（1961年：開発，1967年）
+        \item[（５）工場の自動化] FMS／CAD・CAM
+        \item[（６）工場の無人化] FA（工場の無人化）／CIM（開発～販売までの統合管理）／多品種少量→変品種少量
+        \item[（７）コンピュータ総合生産システム（CIM）] 市場動向の変化に対する生産変革の必要性　→　自動化された生産システムを各部門所業務と統合して生産から販売までの一元化を目指す
+    \end{description}
+    %%%---
+    \newpage
+    \item[［ｂ］データ通信システム]　
+    \begin{description}
+        \item[（１）通信の発達]　
+        \begin{itemize}
+            \item 「通信の本質は，空間的に離れた送信側の情報を，受信側へ伝送し，再現するかである」
+            \item 1844年：モールス電信機（アメリカ）／1866年：大西洋横断ケーブル（イギリス）／1876年：電話機（アメリカ）／1897年：無線通信（マルコーニ）／1920年代：テレビジョン（アメリカ）
+        \end{itemize}
+        \item[（２）コンピュータの発達]　
+        \begin{itemize}
+            \item ハードウェアの発達（真空管／ＩＣ／ＬＳＩ／超ＬＳＩ）
+            \item ソフトウェアの発達（機械に近い言語　→　人間に近い言語／高機能な言語（高速／高セキュリティなど））
+            \item 　→　データ通信の発達
+        \end{itemize}
+        \item[（３）オンライン実時間システム]　
+        \begin{itemize}
+            \item 利用形態の変化（バッヂシステム／TSS／オンライン実時間処理（オンライン集中処理））
+            \item（４）SAGEシステム／（５）銀行システム／（６）座席予約システム（データ通信（オンライン実時間システム）で変貌したシステムの例）
+        \end{itemize}
+        \item[（７）コンピュータの利用形態]　
+        \begin{itemize}
+            \item オンライン実時間処理の問題点：処理の集中／障害対策／データ管理の困難さ／要求の変化
+            \item オンライン実時間処理（オンライン集中処理）→分散システム（CSシステム）
+        \end{itemize}
+        \item[（８）分散システム]　
+        \begin{itemize}
+            \item LAN上に複数のクライアント（依頼側）とサーバー（処理側）が分散しているシステム
+        \end{itemize}
+    \end{description}
+    %%%---
+    \item[［ｃ］企業経営システム・・・は扱わない]
+    %%%---
+    \newpage
+    \item[［ｄ］宇宙開発]　
+    \begin{description}
+        \item[（１）アポロ計画とシステム工学]　
+        \begin{itemize}
+            \item 巨大プロジェクトの中からシステム工学が生まれた\\（総費用270億ドル／2万の企業／関係者20万人・・・）
+        \end{itemize}
+        \item[（２）アポロ計画の成功]　
+            \item 直接着陸方式（不採用）
+                \begin{itemize}
+                    \item 概要：巨大なロケットで地球からそのまま月面に着陸し、同じ機体で地球へ帰還。
+                    \item 利点：構成が単純（ドッキング不要）、設計思想が分かりやすい。
+                    \item 欠点：とてつもない推力とサイズのロケットが必要
+                \end{itemize} 
+            \item 地球軌道ランデブー方式（不採用）
+                \begin{itemize}
+                    \item 概要：宇宙船をパーツごとに打ち上げ、地球軌道上でドッキング・組立し、月面へ向かう。
+                    \item 利点：小型ロケットを複数回使える。
+                    \item 欠点：当時の技術では軌道上でのドッキングや燃料移送の信頼性に課題があった。ミッションの複雑さが増す。
+                \end{itemize}
+            \item 月軌道ランデブー方式（採用）
+                \begin{itemize}
+                    \item 概要：司令船（CSM）と月着陸船（LM）を一緒に月軌道へ送り、LMのみが月面へ着陸。着陸後、月軌道で再ドッキングし、司令船で地球に帰還。
+                    \item 利点：着陸船を月面用に最適化できる（軽量化、構造特化）。必要な推力が少なくて済む。サターンVロケット1基でミッション実行可能。
+                    \item 欠点：月軌道での精密なドッキングが必須（当時は未知の技術だった）。
+                \end{itemize}
+        \item[（３）アポロ計画]　
+        \begin{itemize}
+            \item 1938年：核分裂の発見
+            \item 1942年：マンハッタン計画
+            \item 1945年：原爆実験（トリニティ）／1949年：ソ連の原爆実験
+            \item 1952年：アメリカの水爆実験／1953年：ソ連の水爆実験
+            \item 1957年：ソ連のICBM（R-7）／1959年：アメリカのICBM（アトラス） ← W.F.ブラウン
+        \end{itemize}
+        \begin{itemize}
+            \item 1956年：スプートニク一号打ち上げ／二号（ライカ犬）
+            \item 1959年：ルナ号（月面）／ルナ４号（月周回）
+            \item 1961年：ガガーリン（人類初の宇宙飛行）\\ 
+                    アポロ計画発足：「1960年代に，アメリカは月に人間を着陸させ，無事地球に生還させるという目標を達成させる」（R.F.ケネディ）
+            \item 1969年7月20日，人類初の月面着陸（アポロ11号，ニール・アームストロング）
+            \item 1969年11月14日，アポロ12号（月面着陸）
+            \item 1970年4月11日，アポロ13号（事故）　→　1970年4月17日，無事帰還
+            \item 1972年12月7日，アポロ17号（最後の月面着陸）
+        \end{itemize}
+        \item[（４）スペースラブ計画]　
+            \begin{itemize}
+                \item 1970年代：深宇宙計画（パイオニア／ボイジャー）
+                \item 1973年：スカイラブ計画
+                \item 1981年：スペースシャトル（コロンビア）
+            \end{itemize}
+        \item[（５）チャレンジャー事故]（技術者倫理的内容）
+        \begin{itemize}
+            \item 1986年：チャレンジャー号爆発事故
+        \end{itemize}
+    \item[（６）システム的発想]　
+        \begin{itemize}
+            \item 既存技術の組み合わせ／発想・着想／知識の統合化
+        \end{itemize}
+    \end{description}
 \end{description}
 
 %%%--------------------------------------------------
+\newpage
 \subsection{演習問題１}
 %%%--------------------------------------------------
+\subsubsection{問題１・１　システム開発にあたって考慮すべき点}
+\begin{itemize}
+    \item 本来の目的／経済性／信頼性・安全性／両立性
+\end{itemize}
+
+\subsubsection{問題１・２　システム開発の概念}
+\begin{itemize}
+    \item テキスト解（１）ー（７）を参照
+\end{itemize}
+\begin{center}
+    \includegraphics[width=150mm]{../figs/fig-1-10.png}
+\end{center}
+
+\subsubsection{問題１・３　シミュレーションの効用（実験，理論解析との比較）}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+方式 & 経済性 & 時間 & 精度 & 網羅性 \\ \hline
+実験 & ×       & ×    & 〇     & ×       \\ \hline
+数値シミュレーション & △       & △     & △     & 〇       \\ \hline
+理論解析 & 〇       & 〇     & ×     & △       \\ \hline
+\end{tabular}
+
+\subsubsection{問題１・４　プロセスシステムの開発}
+プロセス＝化学反応\\
+\begin{tabular}{p{13cm}|p{7cm}}
+% \begin{tabular}{lc}
+    \begin{description}
+        \item[(1) プロセスの把握]　
+        \begin{itemize}
+            \item プロセスの技術的調査
+        \end{itemize}
+        \item[(2) 制御方式の決定]　
+        \begin{itemize}
+            \item 検出点・操作点位置の選定／制御方式の決定
+        \end{itemize}
+        \item[(3) 計算機機能の決定]　
+        % \begin{itemize}
+        %     \item 
+        % \end{itemize}
+        \item[(4) システム設計]　
+        \begin{itemize}
+            \item 計算機システムの構成の概要を決定
+        \end{itemize}
+        \item[(3) 施工・試験]　
+        \begin{itemize}
+            \item 計算機システムの設置・試験・試運転
+        \end{itemize}
+    \end{description}
+    &
+    　% 空白が必要
+        \includegraphics[width=110mm]{../figs/fig-1-11.png}
+        \includegraphics[width=120mm]{../figs/fig-1-12.png}
+\end{tabular}
 
 
+
+%%%--------------------------------------------------
+\newpage
+\subsection{課題：第一章}
+%%%--------------------------------------------------
+
+問題：具体的なシステムを選び，以下の課題について検討しなさい．
+
+システムの例：ECサイト（Amazonなど），ソーシャルゲーム（パズドラなど），SNS（LINEなど），電子マネー（PayPayなど），コンビニの物流，レストランのオペレーションなど
+
+\begin{enumerate}
+    \item システムの目的は何か？
+    \item システムの機能は何か？どのようなサブシステムから構成されているか？システム全体を，サブシステムの集合として図化しなさい．
+    \item システムの外部環境および，制約条件は何か？
+    \item システムの構成要素は何か？（どのようなサブシステムに分割できるか）
+    \item システムの評価基準は何か？
+\end{enumerate}
