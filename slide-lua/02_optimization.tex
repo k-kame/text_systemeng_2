@@ -1,0 +1,140 @@
+% !TeX root = slide-systemeng-2-lua.tex
+
+%%%==================================================
+\section{システム工学の最適化法}
+%%%==================================================
+%%%--------------------------------------------------
+\subsection{システムの最適化}
+%%%--------------------------------------------------
+
+\begin{description}
+    \item[【a】 最適化の問題]　
+    \begin{itemize}
+        \item ある制約条件のもとに、与えられた目的関数を最大化または最小にするような方策を見出すこと
+        \item 目的関数と制約条件をいかに設定するかが重要
+    \end{itemize}
+    \item[【b】 目的関数]　
+    \begin{itemize}
+        \item どのようになるのが一番望ましいかを決定する関数
+        \item 例：AらBへ移動する場合，移動時間最短が良いのか，燃料最小が良いのか？
+    \end{itemize}
+    \item[【c】 制約条件]　
+    \begin{itemize}
+        \item 目的を達成するための手段、手法としてどのようなものがあるかを把握すること（利用できるリソースの把握）
+    \end{itemize} 
+    \item[【d】 数理計画法]　 
+    \begin{itemize}
+        \item システムの数学モデルから、制約条件の範囲内で目的関数に即した最適解を求める手法の総称
+        \item 線形計画法、動的計画法など
+    \end{itemize}
+    \item[【e】 最適化問題の記述]　 
+    \begin{itemize}
+        \item 操作可能なパラメーター $x_1, x_2, \cdots, x_n$
+        \item 目的関数 $P=f(x_1, x_2, \cdots, x_n)$
+        \item 制約条件 $g_i(x_1, x_2, \cdots, x_n) \in \Omega$
+    \end{itemize}
+\end{description}
+
+
+%%%--------------------------------------------------
+\newpage
+\subsection{線形計画法}
+%%%--------------------------------------------------
+\begin{description}
+    \item[【a】 線形計画法の標準形]　
+    \item[【b】 線形計画法の代表的な問題]　
+    \begin{itemize}
+        \item （１）生産計画問題／（２）混合計画問題／（３）輸送計画問題\\
+        \begin{center}
+            \includegraphics[height=60mm]{../figs/tbl-2-1.png}
+            \includegraphics[height=60mm]{../figs/tbl-2-2.png}
+            \includegraphics[height=70mm]{../figs/fig-2-1.png}
+        \end{center}
+    \end{itemize}
+    \newpage
+    \item[【c】 図式解法]　\\
+        \begin{tabular}{c|cc} \hline
+            （１）簡単な生産計画問題 & （２）定式化 &  \\ \hline
+            \includegraphics[height=60mm]{../figs/tbl-2-3.png}
+            &
+            \begin{minipage}{70mm}
+                目的関数（収益）
+                \begin{eqnarray*}
+                    P = 3 x_1 + 4 x_2
+                \end{eqnarray*}
+                非負条件
+                \begin{eqnarray*}
+                    x_1 \geq 0, x_2 \geq 0
+                \end{eqnarray*}
+            \end{minipage}
+            &
+            \begin{minipage}{70mm}
+                制約条件（原料制限）
+                \begin{eqnarray*}
+                    x_1 + 2x_2 \leq 16 \\
+                    x_1 + x_2 \leq 10 \\
+                    3x_1 + x_2 \leq 24
+                \end{eqnarray*}
+            \end{minipage}
+    \end{tabular}
+
+    \begin{tabular}{ccc} \hline
+        （３）許容領域 &（４）最適解の求め方 &（５）最適解 \\ \hline
+        \includegraphics[height=60mm]{../figs/fig-2-2.png}
+        &
+        \includegraphics[height=60mm]{../figs/fig-2-3.png}
+        &
+        \includegraphics[height=60mm]{../figs/fig-2-4.png}
+    \end{tabular}
+
+    % \begin{itemize}　
+    %     \item （１）簡単な生産計画問題
+    %         \begin{center}
+    %             \includegraphics[height=60mm]{../figs/tbl-2-3.png}
+    %         \end{center}
+    %     \item （２）定式化
+    %         \begin{enumerate}
+    %             \item 目的関数（収益）
+    %             \begin{eqnarray*}
+    %                 P = 3 x_1 + 4 x_2
+    %             \end{eqnarray*}
+    %             \item 制約条件（原料制限）
+    %             \begin{eqnarray*}
+    %                 x_1 + 2x_2 \leq 16 \\
+    %                 x_1 + x_2 \leq 10 \\
+    %                 3x_1 + x_2 \leq 24
+    %             \end{eqnarray*}
+    %             \item 非負条件
+    %             \begin{eqnarray*}
+    %                 x_1 \geq 0, x_2 \geq 0
+    %             \end{eqnarray*}
+    %         \end{enumerate}
+    %     \item （３）許容領域／（４）最適解の求め方／（５）最適解
+    %     \begin{center}
+    %         \includegraphics[height=60mm]{../figs/fig-2-2.png}
+    %         \includegraphics[height=60mm]{../figs/fig-2-3.png}
+    %         \includegraphics[height=60mm]{../figs/fig-2-4.png}
+    %     \end{center}
+    % \end{itemize}
+    % \item[【d】 問題の変換]
+    % \item[【e】 最適解の性質]
+    % \item[【f】 基本解]
+    % \item[【g】 基本解が求まる原理]
+    % \item[【h】 シンプレクス法]
+    % \item[【i】 基本解の求め方]
+    % \item[【j】 シンプレクス規範]
+    % \item[【k】 解の構造]
+    % \item[【l】 シンプレクス表]
+    % \item[【m】 シンプレクス表の作成手順]
+    % \item[【n】 影の価格]
+    % \item[【o】 限界価値]
+    % \item[【p】 双対問題]
+    % \item[【q】 罰金の導入]
+    % \item[【o】 限界価値]
+    % \item[【o】 限界価値]
+\end{description}
+
+
+% %%%--------------------------------------------------
+% \subsection{動的計画法}
+% %%%--------------------------------------------------
