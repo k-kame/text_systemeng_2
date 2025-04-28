@@ -1,0 +1,372 @@
+% !TeX root = slide-systemeng-2-lua.tex
+
+%%%==================================================
+\section{システム工学の最適化法}
+%%%==================================================
+%%%--------------------------------------------------
+\subsection{システムの最適化}
+%%%--------------------------------------------------
+
+\begin{description}
+    \item[【a】 最適化の問題]　
+    \begin{itemize}
+        \item ある制約条件のもとに、与えられた目的関数を最大化または最小にするような方策を見出すこと
+        \item 目的関数と制約条件をいかに設定するかが重要
+    \end{itemize}
+    \item[【b】 目的関数]　
+    \begin{itemize}
+        \item どのようになるのが一番望ましいかを決定する関数
+        \item 例：AらBへ移動する場合，移動時間最短が良いのか，燃料最小が良いのか？
+    \end{itemize}
+    \item[【c】 制約条件]　
+    \begin{itemize}
+        \item 目的を達成するための手段、手法としてどのようなものがあるかを把握すること（利用できるリソースの把握）
+    \end{itemize} 
+    \item[【d】 数理計画法]　 
+    \begin{itemize}
+        \item システムの数学モデルから、制約条件の範囲内で目的関数に即した最適解を求める手法の総称
+        \item 線形計画法、動的計画法など
+    \end{itemize}
+    \item[【e】 最適化問題の記述]　 
+    \begin{itemize}
+        \item 操作可能なパラメーター $x_1, x_2, \cdots, x_n$
+        \item 目的関数 $P=f(x_1, x_2, \cdots, x_n)$
+        \item 制約条件 $g_i(x_1, x_2, \cdots, x_n) \in \Omega$
+    \end{itemize}
+\end{description}
+
+%%%--------------------------------------------------
+\newpage
+\subsection{線形計画法}
+%%%--------------------------------------------------
+\begin{description}
+    \item[【a】 線形計画法の標準形]　
+        目的関数，制約条件が一次関数として与えられる場合，線形計画法が適用できる．\\
+        \topic{線形計画法問題}
+        \begin{itemize}
+            \item 目的関数：$P = \sum_{j=1}^n c_j x_j$（最大化）
+            \item 制約条件：$\sum_{j=1}^n a_{ij} x_j \leq b_i$（$i=1,2,\cdots,m$）
+            \item 非負条件：$x_j \geq 0$（$j=1,2,\cdots,n$）
+        \end{itemize}
+        \vspace*{5mm}
+        %%%-----
+    \item[【b】 線形計画法の代表的な問題]　
+    \begin{itemize}
+        \item
+        \begin{tabular}{m{90mm}|m{75mm}m{75mm}} \hline
+            （１）生産計画問題\\ \hline
+            % 
+            \includegraphics[height=60mm]{../figs/tbl-2-1.png}
+            &
+            \begin{minipage}{70mm}
+                目的関数（利益）
+                \begin{eqnarray*}
+                    P = c_1 x_1 + c_2 x_2
+                \end{eqnarray*}
+                非負条件（生産量は非負）
+                \begin{eqnarray*}
+                    x_1 \geq 0, x_2 \geq 0
+                \end{eqnarray*}
+            \end{minipage}
+            &
+            \begin{minipage}{70mm}
+                制約条件（原料制限）
+                \begin{eqnarray*}
+                    a_{11} x_1 + a_{12} x_2 \leq b_1 \\
+                    a_{21} x_1 + a_{22} x_2 \leq b_2 \\
+                    a_{31} x_1 + a_{32} x_2 \leq b_m \\[1ex]
+                \end{eqnarray*}
+            \end{minipage} \\ \hline
+        \end{tabular}
+        %%%-----
+        \item
+        % 
+        \begin{tabular}{m{150mm}|m{90mm}} \hline
+            （２）混合計画問題\\ \hline
+            % 
+            \includegraphics[height=60mm]{../figs/tbl-2-2.png}
+            &
+            \begin{minipage}{70mm}
+                目的関数（費用）
+                \begin{eqnarray*}
+                    P = c_1 x_1 + c_2 x_2 + c_3 x_3
+                \end{eqnarray*}
+                非負条件（使用材料は非負）
+                \begin{eqnarray*}
+                    x_1 \geq 0, x_2 \geq 0, x_3 \geq 0
+                \end{eqnarray*}
+                制約条件（摂取カロリー，タンパク質）
+                \begin{eqnarray*}
+                    a_{11} x_1 + a_{12} x_2 + a_{13} x_2 \leq b_1 \\
+                    a_{21} x_1 + a_{22} x_2 + a_{23} x_2\leq b_2 \\[1ex]
+                \end{eqnarray*}
+                最小化問題である点が生産計画問題と異なる
+            \end{minipage} \\ \hline
+        \end{tabular}
+        %%%-----
+        \item
+        \begin{tabular}{m{150mm}|m{75mm}} \hline
+            （３）輸送計画問題\\ \hline
+            % 
+            \includegraphics[height=120mm]{../figs/fig-2-1.png}
+            &
+            \begin{minipage}{70mm}
+                目的関数（総輸送費）
+                \begin{eqnarray*}
+                    P = c_1 x_1 + c_2 x_2
+                \end{eqnarray*}
+                非負条件（輸送量は非負）
+                \begin{eqnarray*}
+                    x_1 \geq 0, x_2 \geq 0
+                \end{eqnarray*}
+                制約条件\\（生産量，収容量）
+                \begin{eqnarray*}
+                    x_{11} + x_{12} + x_{13} = b_1 \\
+                    x_{21} + x_{22} + x_{23} = a_1 \\
+                    x_{11} + x_{21} = b_1 \\
+                    x_{12} + x_{22} = b_2 \\
+                    x_{13} + x_{31} = b_3 \\[1ex]
+                \end{eqnarray*}
+            \end{minipage} \\ \hline
+        \end{tabular}
+    \end{itemize}
+    % 
+    \newpage
+    \item[【c】 図式解法]　\\
+        \begin{tabular}{m{8cm}|m{8cm}m{8cm}} \hline
+            （１）簡単な生産計画問題 & （２）定式化 &  \\ \hline
+            \includegraphics[height=60mm]{../figs/tbl-2-3.png}
+            &
+            \begin{minipage}{70mm}
+                目的関数（収益）
+                \begin{eqnarray*}
+                    P = 3 x_1 + 4 x_2
+                \end{eqnarray*}
+                非負条件
+                \begin{eqnarray*}
+                    x_1 \geq 0, x_2 \geq 0[1ex]
+                \end{eqnarray*}
+            \end{minipage}
+            &
+            \begin{minipage}{70mm}
+                制約条件（原料制限）
+                \begin{eqnarray*}
+                    x_1 + 2x_2 \leq 16 \\
+                    x_1 + x_2 \leq 10 \\
+                    3x_1 + x_2 \leq 24[1ex]
+                \end{eqnarray*}
+            \end{minipage}\\ \hline
+    \end{tabular}
+    \vspace*{5mm}
+
+    \begin{tabular}{ccc} \hline
+        （３）許容領域 &（４）最適解の求め方 &（５）最適解 \\ \hline
+        \includegraphics[height=60mm]{../figs/fig-2-2.png}
+        &
+        \includegraphics[height=60mm]{../figs/fig-2-3.png}
+        &
+        \includegraphics[height=60mm]{../figs/fig-2-4.png} \\ \hline
+    \end{tabular}
+\end{description}
+
+\begin{description}
+    %%%-----
+    \newpage
+    \item[【d】 問題の変換]　\\
+        不等式を等式に変換することにより，線形計画法を解く手順が得られる．\\
+        （例）（図式解法）の使い残しを$\lambda_i$ ($i=1,2,3$)（スラック変数）とすると，\\
+        \begin{tabular}{m{120mm}|m{120mm}} \hline
+            \begin{minipage}{70mm}
+                （目的関数）
+                \begin{eqnarray*}
+                    P = 3 x_1 + 4 x_2 \\[1ex]
+                \end{eqnarray*}
+                （制約条件）
+                \begin{eqnarray*}
+                    x_1 + 2x_2 \leq 16 \\
+                    x_1 + x_2 \leq 10 \\
+                    3x_1 + x_2 \leq 24 \\[1ex]
+                \end{eqnarray*}
+            \end{minipage}
+            &
+            \begin{minipage}{70mm}
+                （目的関数）
+                \begin{eqnarray*}
+                    P = 3 x_1 + 4 x_2 + c_3\lambda_1 + c_4\lambda_2 + c_5\lambda_3\\[1ex]
+                    （ただし，c_1 = c_2 = c_3 = 0）
+                \end{eqnarray*}
+                （制約条件）
+                \begin{eqnarray*}
+                    x_1 + 2x_2 + \lambda_1 = 16 \\
+                    x_1 + x_2 + \lambda_2 = 10 \\
+                    3x_1 + x_2 + \lambda_3 = 24 \\[1ex]                        
+                \end{eqnarray*}
+            \end{minipage} \\ \hline
+        \end{tabular}
+    %%%-----
+    \newpage
+    \item[【e】 最適解の性質] 最適解は多角形の頂点の一つ
+    %%%-----
+    \item[【f】 基本解]　\\
+    \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+        \begin{minipage}{80mm}
+            \includegraphics[width=80mm]{../figs/fig-2-4.png}
+        \end{minipage} 
+        &
+        \begin{minipage}{80mm}
+            \includegraphics[width=80mm]{../figs/tbl-2-4.png}
+            （空白は0）
+        \end{minipage}
+        &
+        \begin{minipage}{80mm}
+            \begin{itemize}
+                \item 条件式の数と同じ変数が正の値
+                \item 残りの変数は0
+                \item 基本解：凸多面体の各頂点に対応する解
+                \item 基底：正の値をとる変数
+            \end{itemize}
+        \end{minipage} \\ \hline
+    \end{tabular}
+    %%%-----
+    \item[【g】 基本解が求まる原理] 条件式の数以上の変数の値は0となるので、解を求めることができる
+    %%%-----
+    \newpage
+    \item[【h】 シンプレクス法]　\\
+    \begin{tabular}{m{120mm}m{120mm}}
+        \begin{minipage}{120mm}
+            \includegraphics[width=80mm]{../figs/fig-2-5.png}
+        \end{minipage} 
+        &
+        \begin{minipage}{120mm}
+            \begin{itemize}
+                \item シンプレクス法：始めに基本解（最適でなくてもよい）を求め，隣の解と比較して最適解を探し出す方法
+                % \item （ポイント）
+                % \item はじめの基本解をどのように求めるか
+                % \item 目的関数をより大きくする基本解が存在するかを判定する方法
+                % \item より有利な会があれば、ほかの基本会をどのようにして求めるか。
+            \end{itemize}
+        \end{minipage}
+    \end{tabular}
+    %%%-----
+    \item[【i】 基本解の求め方]　\\
+        始めの基本解を原点とする（$x_1, x_2, \lambda_1, \lambda_2, \lambda_3$）=（$0, 0, 16, 0, 23$）．
+
+        つぎの基本解は，基底をひとつ入れ替えて解く．入れ替える基底は，与式において$x_2=0$としたとき得られる式，
+        \begin{eqnarray*}
+            \lambda_1 = 16 - x_1 \\
+            \lambda_2 = 10 - x_1 \\
+            \lambda_3 = 24 - 3x_1
+        \end{eqnarray*}
+        において，$x_1$を徐々に変化させたとき，$\lambda_3$が最初に0になることから，$\lambda_3=0, x_1=9$と基底を入れ替える．
+
+        この時，解は，（$x_1=8, x_2=0, \lambda_1 \geq 0, \lambda_2 \geq 0, \lambda_3 \geq 0$）（頂点D）．
+    %%%-----
+    \newpage
+    \item[【j】 シンプレクス規範]（より有利な基本解が存在するかの判定法）\\
+        式(2.15)を一般系で書くと，
+        \begin{eqnarray*}
+            a_{11} x_1 + a_{12} x_2 + \lambda_1 = b_1 \\
+            a_{21} x_1 + a_{22} x_2 + \lambda_2 = b_2 \\
+            a_{31} x_1 + a_{32} x_2 + \lambda_3 = b_3 \\
+            P = c_1 x_1 + c_2 x_2 + c_3 \lambda_1 + c_4 \lambda_2 + c_5 \lambda_3 
+        \end{eqnarray*}
+        上3式を$\lambda_i$について解き，Pの式に代入して，
+        \begin{eqnarray*}
+            P &=& z_0 - (z_1 - c_1)x_1 - (z_2 - c_2)x_2 \\[1ex]
+            （z_i の定義はテキスト(2.20)参照）
+        \end{eqnarray*}
+
+        結果より，以下の判定法が得られる．
+        \begin{itemize}
+            \item $z_1 - c_1 > 0$，$z_2 - c_2 > 0$ならば，このときPは最大値をとる（$x_1=0, x_2=0$）．最適解は，$\lambda_1=b_1, \lambda_2=b_2, \lambda_3=b_3$．
+            \item もし，$z_1 - c_1 < 0$ならば，$x_1\neq 0$とすれば，Pの最大値は$z_0$より大きくなる．　→　$x_1$を基底に入れたほうが有利
+            \item $z_2 - c_2 < 0$ならば，$x_2$を基底に入れたほうが有利
+        \end{itemize}
+
+    % %%%-----
+    % % \item[【k】 解の構造]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【l】 シンプレクス表]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【m】 シンプレクス表の作成手順]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【n】 影の価格]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【o】 限界価値]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【p】 双対問題]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【q】 罰金の導入]　\\
+    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} 
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage}
+    %     &
+    %     \begin{minipage}{80mm}
+    %     \end{minipage} \\ \hline
+    % %%%-----
+    % % \item[【o】 限界価値]
+    % %%%-----
+    % % \item[【o】 限界価値]
+\end{description}
+
+
+% %%%--------------------------------------------------
+% \subsection{動的計画法}
+% %%%--------------------------------------------------
