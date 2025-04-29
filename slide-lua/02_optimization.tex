@@ -74,7 +74,7 @@
                 \begin{eqnarray*}
                     a_{11} x_1 + a_{12} x_2 \leq b_1 \\
                     a_{21} x_1 + a_{22} x_2 \leq b_2 \\
-                    a_{31} x_1 + a_{32} x_2 \leq b_m \\[1ex]
+                    a_{31} x_1 + a_{32} x_2 \leq b_m \\[0.5ex]
                 \end{eqnarray*}
             \end{minipage} \\ \hline
         \end{tabular}
@@ -98,7 +98,7 @@
                 制約条件（摂取カロリー，タンパク質）
                 \begin{eqnarray*}
                     a_{11} x_1 + a_{12} x_2 + a_{13} x_2 \leq b_1 \\
-                    a_{21} x_1 + a_{22} x_2 + a_{23} x_2\leq b_2 \\[1ex]
+                    a_{21} x_1 + a_{22} x_2 + a_{23} x_2\leq b_2 \\[0.5ex]
                 \end{eqnarray*}
                 最小化問題である点が生産計画問題と異なる
             \end{minipage} \\ \hline
@@ -125,7 +125,7 @@
                     x_{21} + x_{22} + x_{23} = a_1 \\
                     x_{11} + x_{21} = b_1 \\
                     x_{12} + x_{22} = b_2 \\
-                    x_{13} + x_{31} = b_3 \\[1ex]
+                    x_{13} + x_{31} = b_3 \\[0.5ex]
                 \end{eqnarray*}
             \end{minipage} \\ \hline
         \end{tabular}
@@ -144,7 +144,7 @@
                 \end{eqnarray*}
                 非負条件
                 \begin{eqnarray*}
-                    x_1 \geq 0, x_2 \geq 0[1ex]
+                    x_1 \geq 0, x_2 \geq 0[0.5ex]
                 \end{eqnarray*}
             \end{minipage}
             &
@@ -153,7 +153,7 @@
                 \begin{eqnarray*}
                     x_1 + 2x_2 \leq 16 \\
                     x_1 + x_2 \leq 10 \\
-                    3x_1 + x_2 \leq 24[1ex]
+                    3x_1 + x_2 \leq 24[0.5ex]
                 \end{eqnarray*}
             \end{minipage}\\ \hline
     \end{tabular}
@@ -172,34 +172,34 @@
 \begin{description}
     %%%-----
     \newpage
-    \item[【d】 問題の変換]　\\
+    \item[【d】 問題の変換]（シンプレクス法による解法）　\\
         不等式を等式に変換することにより，線形計画法を解く手順が得られる．\\
         （例）（図式解法）の使い残しを$\lambda_i$ ($i=1,2,3$)（スラック変数）とすると，\\
         \begin{tabular}{m{120mm}|m{120mm}} \hline
             \begin{minipage}{70mm}
                 （目的関数）
                 \begin{eqnarray*}
-                    P = 3 x_1 + 4 x_2 \\[1ex]
+                    P = 3 x_1 + 4 x_2 \\[0.5ex]
                 \end{eqnarray*}
                 （制約条件）
                 \begin{eqnarray*}
                     x_1 + 2x_2 \leq 16 \\
                     x_1 + x_2 \leq 10 \\
-                    3x_1 + x_2 \leq 24 \\[1ex]
+                    3x_1 + x_2 \leq 24 \\[0.5ex]
                 \end{eqnarray*}
             \end{minipage}
             &
             \begin{minipage}{70mm}
                 （目的関数）
                 \begin{eqnarray*}
-                    P = 3 x_1 + 4 x_2 + c_3\lambda_1 + c_4\lambda_2 + c_5\lambda_3\\[1ex]
+                    P = 3 x_1 + 4 x_2 + c_3\lambda_1 + c_4\lambda_2 + c_5\lambda_3\\[0.5ex]
                     （ただし，c_1 = c_2 = c_3 = 0）
                 \end{eqnarray*}
                 （制約条件）
                 \begin{eqnarray*}
                     x_1 + 2x_2 + \lambda_1 = 16 \\
                     x_1 + x_2 + \lambda_2 = 10 \\
-                    3x_1 + x_2 + \lambda_3 = 24 \\[1ex]                        
+                    3x_1 + x_2 + \lambda_3 = 24 \\[0.5ex]                        
                 \end{eqnarray*}
             \end{minipage} \\ \hline
         \end{tabular}
@@ -222,44 +222,62 @@
             \begin{itemize}
                 \item 条件式の数と同じ変数が正の値
                 \item 残りの変数は0
-                \item 基本解：凸多面体の各頂点に対応する解
+                \item 基本解：凸多面体の各頂点に対応する解（Oなら(0, 0, 16, 10, 24)）
                 \item 基底：正の値をとる変数
             \end{itemize}
         \end{minipage} \\ \hline
     \end{tabular}
     %%%-----
-    \item[【g】 基本解が求まる原理] 条件式の数以上の変数の値は0となるので、解を求めることができる
-    %%%-----
     \newpage
+    \item[【g】 基本解が求まる原理] 基本解において，条件式の数以上の変数の値は0となるので、解を求めることができる
+    %%%-----
     \item[【h】 シンプレクス法]　\\
-    \begin{tabular}{m{120mm}m{120mm}}
-        \begin{minipage}{120mm}
+    \begin{tabular}{m{90mm}m{150mm}}
+        \begin{minipage}{90mm}
             \includegraphics[width=80mm]{../figs/fig-2-5.png}
         \end{minipage} 
         &
-        \begin{minipage}{120mm}
+        \begin{minipage}{150mm}
+            始めに基本解のひとつ（最適でなくてもよい）を求め，隣の解と比較して最適解を探し出す方法
             \begin{itemize}
-                \item シンプレクス法：始めに基本解（最適でなくてもよい）を求め，隣の解と比較して最適解を探し出す方法
-                % \item （ポイント）
-                % \item はじめの基本解をどのように求めるか
-                % \item 目的関数をより大きくする基本解が存在するかを判定する方法
-                % \item より有利な会があれば、ほかの基本会をどのようにして求めるか。
+                \item （１）はじめの基本解をどのように求めるか
+                \item （２）目的関数をより大きくする基本解が存在するかを判定する方法
+                \item （３）より有利な解があれば、ほかの基本解をどのようにして求めるか。
             \end{itemize}
         \end{minipage}
     \end{tabular}
     %%%-----
-    \item[【i】 基本解の求め方]　\\
-        始めの基本解を原点とする（$x_1, x_2, \lambda_1, \lambda_2, \lambda_3$）=（$0, 0, 16, 0, 23$）．
+    \newpage
+    \item[【i】 基本解の求め方]　
+        \begin{itemize}
+            \item 始めの基本解を原点とする（$x_1, x_2, \lambda_1, \lambda_2, \lambda_3$）=（$0, 0, 16, 0, 23$）．
+            \item つぎの基本解は，基底をひとつ入れ替えて解く．
+            
+                与式（制約条件の式）において，$x_2=0$としたとき得られる式は，\vspace*{1em} \\ 
+                \begin{tabular}{m{100mm}|m{10mm}|m{100mm}}
+                    \begin{minipage}{90mm}
+                        \begin{eqnarray*}
+                           x_1 + 2x_2 + \lambda_1 = 16 \\
+                            x_1 + x_2 + \lambda_2 = 10 \\
+                            3x_1 + x_2 + \lambda_3 = 24                  
+                        \end{eqnarray*}
+                    \end{minipage} 
+                    &
+                    \rightarrow
+                    &
+                    \begin{minipage}{90mm}
+                        \begin{eqnarray*}
+                            \lambda_1 = 16 - x_1 \\
+                            \lambda_2 = 10 - x_1 \\
+                            \lambda_3 = 24 - 3x_1.
+                        \end{eqnarray*}    
+                    \end{minipage} 
+                \end{tabular} \vspace*{1ex} \\
+                
+                ここで，$x_1$を$x_1=0$から徐々に変化させたとき，$\lambda_3$が最初に0になるので（$x_1=8$），$\lambda_3=0, x_1=8$と基底を入れ替える．
 
-        つぎの基本解は，基底をひとつ入れ替えて解く．入れ替える基底は，与式において$x_2=0$としたとき得られる式，
-        \begin{eqnarray*}
-            \lambda_1 = 16 - x_1 \\
-            \lambda_2 = 10 - x_1 \\
-            \lambda_3 = 24 - 3x_1
-        \end{eqnarray*}
-        において，$x_1$を徐々に変化させたとき，$\lambda_3$が最初に0になることから，$\lambda_3=0, x_1=9$と基底を入れ替える．
-
-        この時，解は，（$x_1=8, x_2=0, \lambda_1 \geq 0, \lambda_2 \geq 0, \lambda_3 \geq 0$）（頂点D）．
+                この時，解は，（$x_1=8, x_2=0, \lambda_1 \geq 0, \lambda_2 \geq 0, \lambda_3 \geq 0$）（頂点D）．
+    \end{itemize}
     %%%-----
     \newpage
     \item[【j】 シンプレクス規範]（より有利な基本解が存在するかの判定法）\\
@@ -272,28 +290,100 @@
         \end{eqnarray*}
         上3式を$\lambda_i$について解き，Pの式に代入して，
         \begin{eqnarray*}
-            P &=& z_0 - (z_1 - c_1)x_1 - (z_2 - c_2)x_2 \\[1ex]
-            （z_i の定義はテキスト(2.20)参照）
+            P &=& z_0 - (z_1 - c_1)x_1 - (z_2 - c_2)x_2
         \end{eqnarray*}
+        ただし，$z_0$，$z_1$，$z_2$は定数（$z_0 = b_1c_3 + b_2c_4 + b_3c_5$, $z_1 = a_{11}c_3 + a_{21}c_4 + a_{31}c_5, z_2 = a_{12}c_3 + a_{22}c_4 + a_{32}c_5$）．
 
-        結果より，以下の判定法が得られる．
+        上式より，以下の判定法が得られる．
         \begin{itemize}
-            \item $z_1 - c_1 > 0$，$z_2 - c_2 > 0$ならば，このときPは最大値をとる（$x_1=0, x_2=0$）．最適解は，$\lambda_1=b_1, \lambda_2=b_2, \lambda_3=b_3$．
+            \item もし，$z_1 - c_1 > 0$，$z_2 - c_2 > 0$ならば，Pは最大値\\（最適解：$x_1=0$, $x_2=0$, $\lambda_1=b_1$, $\lambda_2=b_2$, $\lambda_3=b_3$）
             \item もし，$z_1 - c_1 < 0$ならば，$x_1\neq 0$とすれば，Pの最大値は$z_0$より大きくなる．　→　$x_1$を基底に入れたほうが有利
-            \item $z_2 - c_2 < 0$ならば，$x_2$を基底に入れたほうが有利
+            \item もし，$z_2 - c_2 < 0$ならば，$x_2$を基底に入れたほうが有利
         \end{itemize}
 
-    % %%%-----
-    % % \item[【k】 解の構造]　\\
-    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} 
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage}
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} \\ \hline
+        以上より，$\omega_1=z_1-c_1$，$\omega_2=z_2-c_2$の符号から，基本解が最適解かを判定できる．
+        \begin{description}
+            \item[$\omega_i$が全て正] 最適
+            \item[$\omega_i$のひとつが負] 対応する変数を基底に取り入れる（$x_i$）  
+            \item[$\omega_i$の複数が負] $|\omega_i|$が大きなものに対応する変数を基底に取り入れる 
+        \end{description}
+    %%%-----
+    \item[【k】 解の構造（c を例とした解法）]　\\
+        テキスト p.36-38 を参照
+        % \underline{準備}
+        % \begin{enumerate}
+        %     \item （目的関数）と（制約条件）
+        %         \begin{eqnarray*}
+        %             P = 3 x_1 + 4 x_2\\[0.5ex]
+        %             x_1 + 2x_2 \leq 16 \\
+        %             x_1 + x_2 \leq 10 \\
+        %             3x_1 + x_2 \leq 24
+        %         \end{eqnarray*}
+        %     \item 等式への変換
+        %     \begin{eqnarray*}
+        %         P &=& 3 x_1 + 4 x_2 + c_3\lambda_1 + c_4\lambda_2 + c_5\lambda_3\\[0.5ex]
+        %         && x_1 + 2x_2 + \lambda_1 = 16 \\[0.5ex]
+        %         && x_1 + x_2 + \lambda_2 = 10 \\[0.5ex]
+        %         && 3x_1 + x_2 + \lambda_3 = 24
+        %     \end{eqnarray*}
+        % \end{enumerate}
+        % % 
+        % \newpage
+        % \underline{原点の基本解}
+        % \begin{enumerate}
+        %     \item 原点の基本解を求める　\\
+        %         原点（$x_1=0$, $x_2=0$）の基本解は，（$x_1=0$, $x_2=0$, $\lambda_1=16$, $\lambda_2=10$, $\lambda_3=24$）．
+        %     \item （原点における）シンプレクス規範の導出\\
+        %         目的関数に制約条件を等式化したものを代入して，
+        %         \begin{eqnarray*}
+        %             P &=& 3x_1 + 4x_2 + c_3(16-x_1-2x_2) + c_4(10-x_1-x_2) + c_5(24-3x_1-x_2)\\[0.5ex]
+        %               &=& 3x_1 + 4x_2 + c_3*16-c_3x_1-c_32x_2 + c_4*10-c_4x_1-c_4x_2 + c_5*24-c_53x_1-c_5x_2\\[0.5ex]
+        %               &=& (16c_3 + 10c_4 + 24c_5) - (c_3 + c_4 + 3c_5 - 3)x_1 - (2c_3 + c_4 + c_5 - 4)x_2\\[0.5ex]
+        %               &=& \omega_0 - (\omega_1-3)x_1 - (\omega_2 - 4)x_2
+        %         \end{eqnarray*}
+        %         ただし，$z_0:=16c_3 + 10c_4 + 24c_5$，$z_1:=c_3 + c_4 + 3c_5$，$z_2:=2c_3 + c_4 + c_5$，\\
+        %         シンプレクス規範は，$\omega_1 = z_1-3$，$\omega_2 = z_2-4$．
+        %     \item 原点の基本解を，シンプレクス規範で評価する（最適ではない）\\
+        %         $c_i=0$\ ($i=3,4,5$)より，$\omega_1=z_1-3=-3$，$\omega_2=2z_2-4=-4$となり，どちらも負なので，この基本解は最適ではない．
+        %     \item 簡単なシンプレクス規範の値の求め方\\
+        %         目的関数を以下のように書くと，係数が$\omega_i$になる．
+        %         \begin{eqnarray*}
+        %             P - 3x_1 - 4x_2 = 0
+        %         \end{eqnarray*}
+        %     \item つぎに0ではないとする変数を求める\\
+        %         $\omega_1 > \omega_2$より，$x_2$を基底に取り込む（非零にする）．\\
+        %         ここで，$x_2$を，$x_2=0$から徐々に大きくすると，はじめに0となるのは$\lambda_1$（$x_2=8$のとき）なので，次の基本解では$\lambda_1=0$とする．
+        % \end{enumerate}
+        % % 
+        % \newpage
+        % \underline{基本解（２）}
+        % \begin{enumerate}
+        %     \item 基本解（２）を求める\\
+        %         基本解を（$x_1=0$, $x_2$, $\lambda_1=0$, $\lambda_2$, $\lambda_3$）として等式を解き，基本解（$x_1=0$, $x_2=8$, $\lambda_1=0$, $\lambda_2=2$, $\lambda_3=16$）を得る．
+        %     \item 基本解（２）をシンプレックス規範で評価する（最適ではない）\\
+        %         「簡単なシンプレクス規範の値の求め方」で示した式，において，原点では，$x_1$と$x_2$が0であったが，基本解（２）では，$x_1$と$\lambda_1$が0であるので，$P-3x_1-4x_2=0$の式に，制約条件式を代入して$x_2$を消去し，以下の式を得る．
+        %         \begin{eqnarray*}
+        %             P - x_1 + 2\lambda_1 = 32
+        %         \end{eqnarray*}
+        %         すなわち，$\omega_1=-1$，$\omega_2=2$
+        %     \item つぎに0ではないとする変数を求める\\
+        %         $\omega_1$が負より，$x_1$を基底に取り込む（非零にする）．\\
+        %         このとき，制約条件は，
+        %         \begin{eqnarray*}
+        %             && x_1 + 2x_2 + \underbrace{\lambda_1}_{0} = 16 \\[0.5ex]
+        %             && x_1 + x_2 + \lambda_2 = 10 \\[0.5ex]
+        %             && 3x_1 + x_2 + \lambda_3 = 24
+        %         \end{eqnarray*}
+        %         ここで，$x_1$を，$x_1=0$から徐々に大きくすると，はじめに0となるのは$\lambda_2$（$x_2=8$のとき）なので，次の基本解では$\lambda_1=0$とする．
+        % \end{enumerate}
+        % % 
+        % \newpage
+        % \underline{基本解（３）}
+        % \begin{enumerate}
+        %     \item 基本解（３）を求める\\
+        %         基本解を（$x_1$, $x_2$, $\lambda_1=0$, $\lambda_2$, $\lambda_3$）として等式を解き，基本解（$x_1=0$, $x_2=8$, $\lambda_1=0$, $\lambda_2=2$, $\lambda_3=16$）を得る．            
+        %     \item 基本解（３）をシンプレックス規範で評価する（最適）
+        % \end{enumerate}
     % %%%-----
     % % \item[【l】 シンプレクス表]　\\
     % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
