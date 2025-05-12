@@ -10,7 +10,7 @@
 \begin{description}
     \item[【a】 最適化の問題]　
     \begin{itemize}
-        \item ある制約条件のもとに、与えられた目的関数を最大化または最小にするような方策を見出すこと
+        \item ある制約条件のもとに，与えられた目的関数を最大化または最小にするような方策を見出すこと
         \item 目的関数と制約条件をいかに設定するかが重要
     \end{itemize}
     \item[【b】 目的関数]　
@@ -20,12 +20,12 @@
     \end{itemize}
     \item[【c】 制約条件]　
     \begin{itemize}
-        \item 目的を達成するための手段、手法としてどのようなものがあるかを把握すること（利用できるリソースの把握）
+        \item 目的を達成するための手段，手法としてどのようなものがあるかを把握すること（利用できるリソースの把握）
     \end{itemize} 
     \item[【d】 数理計画法]　 
     \begin{itemize}
-        \item システムの数学モデルから、制約条件の範囲内で目的関数に即した最適解を求める手法の総称
-        \item 線形計画法、動的計画法など
+        \item システムの数学モデルから，制約条件の範囲内で目的関数に即した最適解を求める手法の総称
+        \item 線形計画法，動的計画法など
     \end{itemize}
     \item[【e】 最適化問題の記述]　 
     \begin{itemize}
@@ -229,7 +229,7 @@
     \end{tabular}
     %%%-----
     \newpage
-    \item[【g】 基本解が求まる原理] 基本解において，条件式の数以上の変数の値は0となるので、解を求めることができる
+    \item[【g】 基本解が求まる原理] 基本解において，条件式の数以上の変数の値は0となるので，解を求めることができる
     %%%-----
     \item[【h】 シンプレクス法]　\\
     \begin{tabular}{m{90mm}m{150mm}}
@@ -242,7 +242,7 @@
             \begin{itemize}
                 \item （１）はじめの基本解をどのように求めるか
                 \item （２）目的関数をより大きくする基本解が存在するかを判定する方法
-                \item （３）より有利な解があれば、ほかの基本解をどのようにして求めるか。
+                \item （３）より有利な解があれば，ほかの基本解をどのようにして求めるか。
             \end{itemize}
         \end{minipage}
     \end{tabular}
@@ -407,7 +407,19 @@
     %     \begin{minipage}{80mm}
     %     \end{minipage} \\ \hline
     % %%%-----
-    % % \item[【n】 影の価格]　\\
+    \item[【n】 影の価格／【o】 限界価値]　
+
+        影の価格（Shadow Price）と限界価値（Marginal Value）は基本的に同じ概念を指す．
+        文脈によって使い分けられることはあるが，本質的には以下のような関係・意味合いを持つ．
+
+        \begin{description}
+            \item[影の価格（Shadow Price）]　\\
+                制約条件1単位の緩和が目的関数の最適値にどれだけ影響を与えるかを表す．\\
+                例えば，ある資源（制約）が1単位増えたとき，最適利益（目的関数値）がどれだけ増えるか，あるいはコストがどれだけ減るかを示す．
+            \item[限界価値（Marginal Value）]　\\
+                経済学的視点から見た言い換えで，制約付きの最適化において，資源1単位の価値を意味する．
+                実務的には，資源（制約）に対する「値段」として理解され，意思決定に使われる。
+        \end{description}
     % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
     %     \begin{minipage}{80mm}
     %     \end{minipage} 
@@ -417,6 +429,7 @@
     %     &
     %     \begin{minipage}{80mm}
     %     \end{minipage} \\ \hline
+    % \end{tabular}
     % %%%-----
     % % \item[【o】 限界価値]　\\
     % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
@@ -429,32 +442,56 @@
     %     \begin{minipage}{80mm}
     %     \end{minipage} \\ \hline
     % %%%-----
-    % % \item[【p】 双対問題]　\\
-    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} 
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage}
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} \\ \hline
+    \item[【p】 双対問題]　
+
+        本項については，触れる程度にとどめる．
+
     % %%%-----
-    % % \item[【q】 罰金の導入]　\\
-    % \begin{tabular}{m{80mm}|m{80mm}|m{80mm}} \hline
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} 
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage}
-    %     &
-    %     \begin{minipage}{80mm}
-    %     \end{minipage} \\ \hline
-    % %%%-----
-    % % \item[【o】 限界価値]
-    % %%%-----
-    % % \item[【o】 限界価値]
+    \item[【q】 罰金の導入]　
+    
+        制約条件式中に，不等号が逆のものや，等式が混在する場足の処理の仕方．\\
+        例：\\
+        利益最大化問題（制約のある資材を使って利益を最大化）\\
+        コスト最小化問題（コスト最小で条件を満たす）\\
+
+    {\Large
+    \begin{tabular}{m{70mm}|m{80mm}|m{90mm}} \hline
+        \begin{minipage}{80mm}
+            \text{元の条件}
+            \begin{eqnarray*}
+                && 2x_1 + 3x_2 \geq 15 \\
+                && 2x_1 + x_2 = 10 \\
+                && 4x_1 + 5x_2 \leq 40 \\
+                && P = 3x_1 + 2x_2 \rightarrow \max
+                \end{eqnarray*}
+        \end{minipage} 
+        &
+        \begin{minipage}{80mm}
+            \text{スラック変数を用いた等式化}\\
+            \begin{eqnarray*}
+                2x_1 + 3x_2 - \lambda_1 &=& 15 \\
+                2x_1 + x_2              &=& 10 \\
+                4x_1 + 5x_2 + \lambda_3 &=& 40
+            \end{eqnarray*}
+        \end{minipage}
+        &
+        \begin{minipage}{80mm}
+            \text{人為的変数を用いた目的関数}
+            \begin{eqnarray*}
+                && 2x_1 + 3x_2 - \lambda_1 + \mu_1 = 15 \\
+                && 2x_1 + x_2 \phantom{- \lambda_1} + \mu_2 = 10 \\
+                && 4x_1 + 5x_2 + \lambda_3 = 40 \\
+                && P = 3x_1 + 2x_2 - M\mu_1 - M\mu_2 \rightarrow \min
+            \end{eqnarray*}
+        \end{minipage} \\ \hline
+    \end{tabular}
+    }
+    \begin{center}
+        \includegraphics[height=50mm]{../figs/fig-2-6.png}
+    \end{center}
 \end{description}
+
+\topic{課題：線形計画法}
 
 
 % %%%--------------------------------------------------
