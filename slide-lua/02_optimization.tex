@@ -144,7 +144,7 @@
                 \end{eqnarray*}
                 非負条件
                 \begin{eqnarray*}
-                    x_1 \geq 0, x_2 \geq 0[0.5ex]
+                    x_1 \geq 0, x_2 \geq 0
                 \end{eqnarray*}
             \end{minipage}
             &
@@ -153,7 +153,7 @@
                 \begin{eqnarray*}
                     x_1 + 2x_2 \leq 16 \\
                     x_1 + x_2 \leq 10 \\
-                    3x_1 + x_2 \leq 24[0.5ex]
+                    3x_1 + x_2 \leq 24
                 \end{eqnarray*}
             \end{minipage}\\ \hline
     \end{tabular}
@@ -250,7 +250,7 @@
     \newpage
     \item[【i】 基本解の求め方]　
         \begin{itemize}
-            \item 始めの基本解を原点とする（$x_1, x_2, \lambda_1, \lambda_2, \lambda_3$）=（$0, 0, 16, 0, 23$）．
+            \item 始めの基本解を原点とする（$x_1, x_2, \lambda_1, \lambda_2, \lambda_3$）=（$0, 0, 16, 10, 23$）．
             \item つぎの基本解は，基底をひとつ入れ替えて解く．
             
                 与式（制約条件の式）において，$x_2=0$としたとき得られる式は，\vspace*{1em} \\ 
@@ -290,13 +290,14 @@
         \end{eqnarray*}
         上3式を$\lambda_i$について解き，Pの式に代入して，
         \begin{eqnarray*}
-            P &=& z_0 - (z_1 - c_1)x_1 - (z_2 - c_2)x_2
+            P &=& z_0 - (z_1 - c_1)x_1 - (z_2 - c_2)x_2 \quad (いま，x_1=0, x_2=0)
         \end{eqnarray*}
         ただし，$z_0$，$z_1$，$z_2$は定数（$z_0 = b_1c_3 + b_2c_4 + b_3c_5$, $z_1 = a_{11}c_3 + a_{21}c_4 + a_{31}c_5, z_2 = a_{12}c_3 + a_{22}c_4 + a_{32}c_5$）．
 
         上式より，以下の判定法が得られる．
         \begin{itemize}
-            \item もし，$z_1 - c_1 > 0$，$z_2 - c_2 > 0$ならば，Pは最大値\\（最適解：$x_1=0$, $x_2=0$, $\lambda_1=b_1$, $\lambda_2=b_2$, $\lambda_3=b_3$）
+            \item もし，$z_1 - c_1 > 0$，$z_2 - c_2 > 0$ならば，Pは最大値\\
+            （「$z_i-c_i>0$なので，$-(z_i-c_i)$は負であり，$x_i>0$ならば，$P$が減る方向に働くので，$x_i=0$であることは適切」と判断できる）\\　→　（最適解：$x_1=0$, $x_2=0$, $\lambda_1=b_1$, $\lambda_2=b_2$, $\lambda_3=b_3$）
             \item もし，$z_1 - c_1 < 0$ならば，$x_1\neq 0$とすれば，Pの最大値は$z_0$より大きくなる．　→　$x_1$を基底に入れたほうが有利
             \item もし，$z_2 - c_2 < 0$ならば，$x_2$を基底に入れたほうが有利
         \end{itemize}
@@ -492,6 +493,8 @@
 \end{description}
 
 \topic{課題：線形計画法}
+
+webclass の指示に従い， 「線形計画法のシンプレクス法による解法」を実施してください．
 
 
 % %%%--------------------------------------------------
