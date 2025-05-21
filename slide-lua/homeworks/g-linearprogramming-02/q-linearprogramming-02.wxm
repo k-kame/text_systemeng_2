@@ -1,0 +1,46 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 23.05.1 ] */
+/* [wxMaxima: comment start ]
+【システム工学課題】線形計画問題のシンプレクス法による解法
+（添田，システム工学の講義と演習，日新出版（1994）p.53 練習問題2.2）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: comment start ]
+1ステップ目のシンプレックス規範の導出
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+cond1:4*x1+3*x2+L1  =240;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+cond2:3*x1+x2+L2=150;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+cond3:2*x1+5*x2+L3=300;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+obj:P=8*x1+3*x2;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+cond2_x1:solve(cond2, x1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+expand(subst(cond2_x1,obj));
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 23.05.1"$
