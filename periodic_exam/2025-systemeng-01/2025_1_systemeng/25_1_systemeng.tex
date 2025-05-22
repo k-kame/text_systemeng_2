@@ -1,0 +1,423 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% システム工学定期試験（自動制御１ベース）
+%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper, uplatex]{jsarticle}
+%
+\setlength{\topmargin}{-30mm}
+\setlength{\oddsidemargin}{-10mm}
+\setlength{\evensidemargin}{-10mm}
+\setlength{\textwidth}{175mm}
+\setlength{\textheight}{270mm}
+\pagestyle{empty}
+%
+\usepackage[dvipdfmx]{graphicx, color}
+\usepackage{float}
+\usepackage{verbatim}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{eclclass}
+\usepackage{fancybox}
+\usepackage{url}
+\usepackage{mathchm2}
+\usepackage{shorttoc} % for multi tableofcontents
+\usepackage{multirow}
+
+\usepackage{kame}
+% 
+
+%%% 解答表示／非表示の切り替え
+\newif\ifshowsolve
+% \showsolvetrue 
+
+%%%==================================================
+%%% \Header
+%%%==================================================
+\begin{document}
+% 問題解答表示／非表示
+\ifshowsolve ［解答表示］ \else ［解答非表示］ \fi
+%
+\begin{flushright}
+    担当：亀山
+   \end{flushright}\vspace*{0.5ex}
+   \begin{center}
+    {\Large 5M　システム工学　(2024 期末試験)}
+   \end{center}
+   \vspace*{0.5ex}
+   \begin{flushright}
+   {出席番号：\underline{　　　　}\hspace*{1em}氏名：\underline{　　　　　
+    　　　　 　　　　　}}
+   \end{flushright}
+%%%==================================================
+%%% Header\
+%%%==================================================
+
+%%%==================================================
+\section{設問：線形計画法}
+%%%==================================================
+\begin{tabular}{ll}
+      \begin{minipage}{120mm}
+            ある工場では，原料M1，M2，M3から，製品P1，P2を作っている．
+            % 
+            各製品で使う原料の量，および，原料の使用制限が表のように定められている．
+            % 
+            すなわち，製品P1をひとつ生産するのに，M1を1kg，M2を2kg，M3を3kg必要とし，収益は3万円/個である．
+            %
+            ただし，原料はそれぞれ16kg，10kg，24kgを超えて使用することはできない．
+
+            以上の設定において，以下の問いに応えなさい．
+            ただし，P1，P2の生産量をそれぞれx1，x2と表すこと．
+      \end{minipage}
+      &
+      \begin{minipage}{60mm}
+            \begin{tabular}{ccccc} \hline
+                  & & P1 & P2 & 制限 \\ \hline\hline
+                  原料 & M1 & 1 & 2 & 16 \\ \hline
+                  & M2 & 1 & 1 & 10 \\ \hline
+                  & M3 & 3 & 1 & 24 \\ \hline
+                  {\small 利益} & & 3 & 4 &  \\ \hline
+            \end{tabular} 
+            \\ ※利益の単位は［万円／個］
+      \end{minipage}
+\end{tabular}
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item M1，M2，M3の使用量について，制約条件を式で表しなさい
+      \item x1，x2それぞれの量について，制約条件を式で表しなさい
+      \item 目的関数$f(x_1, x_2)$の式を示しなさい
+      \item 制約条件をグラフに表しなさい．また，条件を満たす領域を斜線で示しなさい
+      \item 目的関数を最適化する組$(x_1, x_2)$と目的関数の値を求めなさい
+\end{enumerate}
+
+%%% >>>>> [解答] >>>>>
+\setcounter{brankNO}{1}
+\ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+%%%
+[解答]　
+% 室津ほか，システム工学，森北出版（株）pp.160-161 例~5.1 (1980)
+\begin{enumerate}
+      \item 
+      \begin{enumerate}
+            \item （M1）$  x_1 + 2x_2 \leq 16$
+            \item （M2）$  x_1 +  x_2 \leq 10$
+            \item （M3）$ 3x_1 +  x_2 \leq 24$
+      \end{enumerate}
+      \item （P1, P2個々の量）$x_1\geq 0$，$x_2\geq 0$
+      \item $f(x_1, x_2) = 3 x_1 + 4 x_2$
+      \item $x_1=0$，$x_2=0$を追記のこと
+            \includegraphics[height=40mm]{./program/fig_LP.png}
+      \item 目的関数の傾きより，M1とM2の交点$(x_1, x_2)=(4,6)$を通るときが最適となる．よって，$f(4,6)=36$．
+\end{enumerate}
+%%%
+\end{minipage}}
+\newpage
+\fi % \vspace*{1ex} \fi
+%%% <<<<< [解答] <<<<<
+\vspace*{-5ex}
+
+%%%==================================================
+\section{設問：動的計画法}
+%%%==================================================
+\begin{tabular}{ll}
+      \begin{minipage}{180mm}
+      %
+      図は，エリア1から5へ行く道路網を示している．以下の問いに応えなさい．
+      なお，各道路に付された数字は所要時間である．
+      なお，ルートは「1-2-3」のように記載すること．
+      \begin{enumerate}
+            %%% ----- [設問] -----
+            % \setcounter{brankNO}{1}
+            \item 4-9の最短ルートを示し，所要時間求めなさい
+            \item 1-9の最短ルートを示し，所要時間を求めなさい
+      \end{enumerate}
+          \end{minipage}
+      &
+      \begin{minipage}{0mm}
+            % \includegraphics[width=40mm]{./figs/fig_2023_systemeng_q3_dp.png} 
+      \end{minipage}
+\end{tabular}
+
+\begin{center}
+      \includegraphics[width=100mm]{./figs/fig_DP_コロナシステム工学313.png} 
+\end{center}
+
+% \begin{enumerate}
+%       %%% ----- [設問] -----
+%       % \setcounter{brankNO}{1}
+%       \item ⑪からの最短ルートを求めなさい
+%       \item ①～⑤の所要時間が不明であるとする．このとき，第3ステップ目⑥～⑨に置ける考え方を説明しなさい．
+%       \item A～Bの最短ルートを求めなさい．
+% \end{enumerate}
+
+%%% >>>>> [解答] >>>>>
+% \setcounter{brankNO}{1}
+\ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+%%%
+% 室津ほか，システム工学，森北出版（株）pp.219-220 演習問題 5.22 (1980)
+[解答]　
+\begin{enumerate}
+      \item 4-8-9，所要時間：10
+      \item 1-2-5-6-9，所要時間：20
+\end{enumerate}
+%%%
+\end{minipage}}
+% \newpage
+\fi % \vspace*{1ex} \fi
+%%% <<<<< [解答] <<<<<
+\vspace*{-5ex}
+
+%%%==================================================
+\newpage
+\section{設問：信頼性設計}
+%%%==================================================
+\begin{tabular}{ll}
+      \begin{minipage}{180mm}
+      %
+      信頼度が，それぞれを$R_1$，$R_2$，$R_3$の部品がある．以下の問いに応えなさい．
+      \begin{center}
+            \includegraphics[height=25mm]{./figs/fig_reliability_01.png}
+      \end{center}
+      \end{minipage}
+      &
+      \begin{minipage}{0mm}
+            % 図など 
+      \end{minipage}
+\end{tabular}
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      \item $R_1$と$R_2$が直列となっている系の信頼度を求めなさい．
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　$ R_1 * R_2 $
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      \item $R_1$と$R_2$が並列となっている系の信頼度を求めなさい．
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　$ 1 - (1-R_1)(1-R_2) $
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      \item 図の系の信頼度を求めなさい．
+      %%% >>>>> [解答] >>>>>
+      % \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　$ 1 - (1-R_{12})(1-R_3) = 1 - (1-R_1R_2)(1-R_3)$
+      %%%
+      \end{minipage}}
+      \newpage
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+\end{enumerate}
+
+%%%==================================================
+\section{設問：PERT 1}
+% 古川ほか，システム工学，コロナ社，p. 138 (2000)
+%%%==================================================
+\begin{tabular}{ll}
+      \begin{minipage}{180mm}
+      %
+      つぎの表・図は，あるプロジェクトの作業リストとアローダイアグラムである．ここで，A～Fは作業名，作業名の後の数字は作業日数である．以下の設問に答えなさい．
+      % 
+      \begin{center}
+      \begin{tabular}[H]{cc}
+            \begin{minipage}{60mm}
+                  \begin{tabular}[H]{ccc}\hline
+                        作業 & 先行作業 & 所要時間（日） \\ \hline
+                        A & なし & 3 \\
+                        B & A & 4 \\
+                        C & A & 5 \\
+                        D & B, C & 6 \\
+                        E & B, C & 8 \\
+                        F & C & 7 \\
+                        G & D, E, F & 5 \\ \hline
+                  \end{tabular}
+            \end{minipage}
+            &
+            \begin{minipage}{90mm}
+                  \includegraphics[width=80mm]{./figs/fig_pert_01.png}
+            \end{minipage}
+            \end{tabular}
+      \end{center}
+
+      \end{minipage}
+      &
+      % \begin{minipage}{80mm}
+      % \end{minipage}
+\end{tabular}
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item イベント5の最早期待期日を求めなさい．
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      TE(5) = TE(1) + $\max_{C(i)} \left\{ \Sigma_j t_e(i,j) \right\}$  =  A/3 + C/5 + D/6 = 14日目\\
+      ただし，TE(1)：イベント１着手日，$C(i)$：イベント５に至るすべての経路
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item イベント5の最遅許容期日を求めなさい
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      TL(5) = TS(E) - $\max_{C(i)} \left\{ \Sigma_j t_e(i,j) \right\}$ = (A/3 + C/5 + E/8 + G/5) - G/5 = 16日目\\
+      ただし，TS(E)：最終イベント完了予定日，$C(i)$：イベント5から最終イベントに至るすべての経路
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item イベント5のスラックを求めなさい
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      SN(5) = TL(5) - TE(5) = 16 - 14 = 2日
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item 作業（アクティビティ）Dのトータルフロートを求めなさい
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      TF(3,5) = TL(5) - TE(3) - te(3,5) = 16 - 8 - 6 = 2日
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      %%% ----- [設問] -----
+      % \setcounter{brankNO}{1}
+      \item クリティカルパスと所要時間を求めなさい
+      %%% >>>>> [解答] >>>>>
+      \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      1 -- 2 -- 4 -- 3 -- 6
+      %%%
+      \end{minipage}}
+      \newpage
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+
+      % %%% ----- [設問] -----
+      % % \setcounter{brankNO}{1}
+      % \item 作業Gの開始日は，作業A開始後何日目か求めなさい．なお，作業が開始できるのは，先行作業終了の翌日からとする．
+      % %%% >>>>> [解答] >>>>>
+      % \setcounter{brankNO}{1}
+      % \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      % %%%
+      % [解答]　
+      % \begin{enumerate}
+      %       \item 
+      %       \begin{enumerate}
+      %             \item $R_P \times R_S^2 \times R_L$
+      %             \item スイッチ部の信頼性は
+      %                   $1-(1-R_S)(1-R_S)$
+      %                   より，
+      %                   $R_P \times (1-(1-R_S)(1-R_S)) \times R_L$
+      %             \item スイッチ部の信頼性は
+      %                   $1-(1-R_S^2)(1-R_S^2)$
+      %                   より，
+      %                   $R_P \times (1-(1-R_S^2)(1-R_S^2)) \times R_L$
+      %       \end{enumerate}
+      %       % 
+      %       \item 別紙参照
+      % \end{enumerate}
+      % %%%
+      % \end{minipage}}
+      % \newpage
+      % \fi % \vspace*{1ex} \fi
+      % %%% <<<<< [解答] <<<<<
+\end{enumerate}
+
+%%%==================================================
+\section{設問：PERT 2}
+% 古川ほか，システム工学，コロナ社，p. 138 (2000)
+%%%==================================================
+\begin{tabular}{ll}
+      \begin{minipage}{180mm}
+      %
+      つぎの表は，あるプロジェクトの作業リストである．アローダイアグラムを書きなさい．
+      % 
+      \begin{center}
+      \begin{tabular}[H]{cc}
+            \begin{minipage}{180mm}
+                  \begin{tabular}[H]{cc}\hline
+                        作業 & 先行作業 \\ \hline
+                        A & なし \\
+                        B & A  \\
+                        C & A  \\
+                        D & B, C  \\
+                        E & なし  \\
+                        F & D, E  \\ \hline
+                  \end{tabular}
+            \end{minipage}
+            &
+            \begin{minipage}{0mm}
+            \end{minipage}
+            \end{tabular}
+      \end{center}
+
+      \end{minipage}
+      &
+      % \begin{minipage}{80mm}
+      % \end{minipage}
+\end{tabular}
+
+% \begin{enumerate}
+%       %%% ----- [設問] -----
+%       % \setcounter{brankNO}{1}
+%       \item アローダイアグラムを書きなさい．
+%       %%% >>>>> [解答] >>>>>
+%       \setcounter{brankNO}{1}
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+            \includegraphics[width=80mm]{./figs/fig_pert_02.png}
+      %%%
+      \end{minipage}}
+      \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+% \end{enumerate}
+
+%%%==================================================
+%%%==================================================
+%%%==================================================
+\end{document}
