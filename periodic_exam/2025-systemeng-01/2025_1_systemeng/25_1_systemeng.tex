@@ -1,11 +1,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%
-%%% システム工学定期試験（luaLaTex版）
+%%% システム工学定期試験（LuaLaTex版）
 %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \documentclass[a4paper, uplatex]{jsarticle} % uplatex
 \documentclass{ltjsarticle} % LuaLaTeX
-
 %
 \setlength{\topmargin}{-30mm}
 \setlength{\oddsidemargin}{-10mm}
@@ -27,12 +26,12 @@
 \usepackage{multirow}
 \usepackage{amsmath, amssymb} % 数式
 
-% \usepackage{kame}
 % 
 % テスト用
 \newcommand{\brank}[1]{\framebox{\,\,#1\,\,}}
 
 \newcounter{brankNO}
+% \setcounter{brankNO}{1} % ＜カウンタをリセットしたいか所に設置
 \newcommand{\addbrankNO}{\addtocounter{brankNO}{1}}
 \newcommand{\nbrank}{\framebox{\,\,\Alph{brankNO}\,\,}\addbrankNO}
 
@@ -63,71 +62,350 @@
 %%%==================================================
 
 %%%==================================================
-\section{設問：線形計画法}
+\section{システム工学の基本概念}
 %%%==================================================
-\begin{tabular}{ll}
-      \begin{minipage}{120mm}
-            ある工場では，原料M1，M2，M3から，製品P1，P2を作っている．
-            % 
-            各製品で使う原料の量，および，原料の使用制限が表のように定められている．
-            % 
-            すなわち，製品P1をひとつ生産するのに，M1を1kg，M2を2kg，M3を3kg必要とし，収益は3万円/個である．
-            %
-            ただし，原料はそれぞれ16kg，10kg，24kgを超えて使用することはできない．
-
-            以上の設定において，以下の問いに応えなさい．
-            ただし，P1，P2の生産量をそれぞれx1，x2と表すこと．
-      \end{minipage}
-      &
-      \begin{minipage}{60mm}
-            \begin{tabular}{ccccc} \hline
-                  & & P1 & P2 & 制限 \\ \hline\hline
-                  原料 & M1 & 1 & 2 & 16 \\ \hline
-                  & M2 & 1 & 1 & 10 \\ \hline
-                  & M3 & 3 & 1 & 24 \\ \hline
-                  {\small 利益} & & 3 & 4 &  \\ \hline
-            \end{tabular} 
-            \\ ※利益の単位は［万円／個］
-      \end{minipage}
-\end{tabular}
 
 \begin{enumerate}
       %%% ----- [設問] -----
-      % \setcounter{brankNO}{1}
-      \item M1，M2，M3の使用量について，制約条件を式で表しなさい
-      \item x1，x2それぞれの量について，制約条件を式で表しなさい
-      \item 目的関数$f(x_1, x_2)$の式を示しなさい
-      \item 制約条件をグラフに表しなさい．また，条件を満たす領域を斜線で示しなさい
-      \item 目的関数を最適化する組$(x_1, x_2)$と目的関数の値を求めなさい
+      \item 問１　\\
+      \begin{enumerate}
+            \item システムの定義について述べなさい
+            \item システムの条件について述べなさい
+            \item システム工学のアプローチ方法
+            \item システム工学の手順／システム開発の概念
+      \end{enumerate}
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+            
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
 \end{enumerate}
 
+%%%==================================================
+\section{システム工学の最適化}
+%%%==================================================
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      \item 問１　\\
+      \begin{enumerate}
+            \item システムの定義について述べなさい
+            \item システムの条件について述べなさい
+            \item システム工学のアプローチ方法
+            \item システム工学の手順／システム開発の概念
+      \end{enumerate}
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+            
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+\end{enumerate}
+
+%%%==================================================
+\section{設問：線形計画法}
+%%%==================================================
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      \item 問１　\\
+      \begin{tabular}{ll}
+      \begin{minipage}{160mm}
+            ある食品工場では、製品Xと製品Yの2種類の冷凍食品を製造しています。各製品の製造には「冷却設備の稼働時間」と「包装ラインの稼働時間」が必要です。工場には複数の設備があり、それぞれ 1日あたり合計で 利用可能な時間は，冷却設備の総稼働可能時間：48時間，包装ラインの総稼働可能時間：60時間です．
+
+            製品Xの製造数を$x$、製品Yの製造数を$y$として、1日の利益が最大になる製造計画を求めなさい。
+
+            なお，製品1単位あたり，資源消費量と利益は下表のとおりです。
+      \end{minipage}
+      &
+      \begin{minipage}{0mm}
+      \end{minipage}
+      \end{tabular}
+
+      \vspace*{1ex}
+      \begin{tabular}{|c|c|c|c|} \hline
+            製品 & 冷却設備時間（時間） & 包装ライン時間（時間） & 利益（千円） \\ \hline
+            製品X & 3 & 2 & 10 \\
+            製品Y & 2 & 4 & 12 \\ \hline
+      \end{tabular}
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+              
+      目的関数：
+
+      $$
+      \text{maximize} \quad Z = 10x + 12y
+      $$
+
+      制約条件：
+      $$
+      \begin{cases}
+      3x + 2y \leq 48 & \text{（冷却設備の制限）} \\
+      2x + 4y \leq 60 & \text{（包装ラインの制限）} \\
+      x \geq 0,\quad y \geq 0 & \text{（非負条件）}
+      \end{cases}
+      $$
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問２　\\
+      \begin{tabular}{ll}
+      \begin{minipage}{160mm}
+      ある飲食店では、ハンバーグプレート、グリルチキン、ベジタブルラザニアの3種類のメインディッシュを提供しています。これらの料理にはそれぞれ異なる材料が必要であり、一日に使用できる材料には上限があります。具体的には、牛ひき肉が12kg、鶏もも肉が10kg、野菜ミックスが40kg、チーズが12kgまで使用可能です。
+
+      当日の営業においては、これらの料理を合わせて80食以上提供することが求められています。この条件のもとで、各料理をそれぞれ何食ずつ販売すれば、利益が最大となるかを求めなさい。
+      
+      各料理の使用材料，および，利益は以下の表のとおりです．
+      \end{minipage}
+      &
+      \begin{minipage}{0mm}
+      \end{minipage}
+      \end{tabular}
+
+      \begin{tabular}{|l|c|c|c|c|c|} \hline
+      メインディッシュ & 牛ひき肉（kg） & 鶏もも肉（kg） & 野菜ミックス（kg） & チーズ（kg） & 利益（円） \\ \hline
+      ハンバーグプレート & 0.4 & 0   & 0.3 & 0.1 & 900 \\
+      グリルチキン       & 0   & 0.5 & 0.2 & 0   & 800 \\
+      ベジタブルラザニア & 0   & 0   & 0.6 & 0.3 & 700 \\ \hline
+      \end{tabular}
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      
+      目的関数：
+      $$
+      \text{maximize} \quad Z = 900x_1 + 800x_2 + 700x_3
+      $$
+      ただし，$𝑥_1$：ハンバーグプレートの販売数，$𝑥_2$：グリルチキンの販売数，$𝑥_3$：ベジタブルラザニアの販売数．
+
+      制約条件：
+      $$
+      \begin{cases}
+      0.4x_1 \leq 12 & \text{（牛ひき肉）} \\
+      0.5x_2 \leq 10 & \text{（鶏もも肉）} \\
+      0.3x_1 + 0.2x_2 + 0.6x_3 \leq 40 & \text{（野菜ミックス）} \\
+      0.1x_1 + 0.3x_3 \leq 12 & \text{（チーズ）} \\
+      x_1 + x_2 + x_3 \geq 80 & \text{（合計販売数）} \\
+      x_1, x_2, x_3 \geq 0 & \text{（非負条件）}
+      \end{cases}
+      $$
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問３　\\
+      \begin{tabular}{ll}
+      \begin{minipage}{160mm}
+            ある飲料メーカーでは、イベントで配布する清涼飲料を2つの工場（A工場およびB工場）で製造し、3つのイベント会場に配送する計画を立てています。イベント会場ごとの飲料需要はすでに決まっており、会場1が700本、会場2が900本、会場3が600本です。また、A工場は最大で1200本、B工場は最大で1000本の飲料を製造できます。
+
+            また、イベント会場の飲料需要は、飲料を工場から会場に配送する際には、下表のような単価の輸送コストが発生します。
+
+            このとき、全体としての輸送コストが最小となるように、各工場から各会場へ何本ずつ飲料を配送すればよいかを求めなさい。
+      \end{minipage}
+      &
+      \begin{minipage}{0mm}
+      \end{minipage}
+      \end{tabular}
+
+      \begin{tabular}{|c|c|c|c|}\hline
+         & 会場1 & 会場2 & 会場3 \\ \hline
+      A工場   & 4     & 6     & 8 \\
+      B工場   & 5     & 4     & 3 \\ \hline
+      \end{tabular}
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+
+      目的関数：
+      $$
+      \text{minimize} \quad Z = 4x_{11} + 6x_{12} + 8x_{13} + 5x_{21} + 4x_{22} + 3x_{23}
+      $$
+
+      制約条件：
+      $$
+      \begin{cases}
+      x_{11} + x_{12} + x_{13} \leq 1200 & \text{（A工場の生産上限）} \\
+      x_{21} + x_{22} + x_{23} \leq 1000 & \text{（B工場の生産上限）} \\
+      x_{11} + x_{21} = 700 & \text{（会場1の需要）} \\
+      x_{12} + x_{22} = 900 & \text{（会場2の需要）} \\
+      x_{13} + x_{23} = 600 & \text{（会場3の需要）}
+      \end{cases}
+      $$
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+\end{enumerate}
+
+%%%==================================================
+\section{設問：線形計画法の図式解法}\label{sec:graphical}
+%%%==================================================
+
+ある工場では、製品Aと製品Bの2種類の製品を生産しています。製品AおよびBを生産するには、それぞれ「機械加工時間」と「組立作業時間」が必要です。使用可能な各資源には制限があります。製品の1単位あたりに必要な資源量および利益は次の表の通りです。また、現在、工場では、機械加工時間が 100時間、組立作業時間が 90時間 まで利用可能です。
+製品Aの生産量をx1、製品Bの生産量をx2として、利益が最大となる生産数を求めなさい。
+
+\begin{tabular}{|l|c|c|c|}\hline
+製品 & 機械加工時間（時間） & 組立作業時間（時間） & 利益（千円） \\ \hline
+製品A & 2 & 1 & 8 \\
+製品B & 1 & 3 & 9 \\\hline
+\end{tabular}
+
+上記の問題に対し，以下の目的関数と制約条件が立式できます．
+
+目的関数：
+$$
+\text{最大化} \quad Z = 8x_1 + 9x_2
+$$
+
+制約条件：
+$$
+\begin{cases}
+2x_1 + x_2 \leq 100 & \text{（機械加工時間）} \\
+x_1 + 3x_2 \leq 90 & \text{（組立作業時間）} \\
+x_1 \geq 0,\quad x_2 \geq 0
+\end{cases}
+$$
+
+上記について，図式解法の図を示し，最適な$x$，$y$を求めなさい．
+なお，結果は，整数にならなくても構わない．
+
 %%% >>>>> [解答] >>>>>
-\setcounter{brankNO}{1}
 \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
 %%%
 [解答]　
-% 室津ほか，システム工学，森北出版（株）pp.160-161 例~5.1 (1980)
-\begin{enumerate}
-      \item 
-      \begin{enumerate}
-            \item （M1）$  x_1 + 2x_2 \leq 16$
-            \item （M2）$  x_1 +  x_2 \leq 10$
-            \item （M3）$ 3x_1 +  x_2 \leq 24$
-      \end{enumerate}
-      \item （P1, P2個々の量）$x_1\geq 0$，$x_2\geq 0$
-      \item $f(x_1, x_2) = 3 x_1 + 4 x_2$
-      \item $x_1=0$，$x_2=0$を追記のこと
-            \includegraphics[height=40mm]{./program/fig_LP.png}
-      \item 目的関数の傾きより，M1とM2の交点$(x_1, x_2)=(4,6)$を通るときが最適となる．よって，$f(4,6)=36$．
-\end{enumerate}
+
+\includegraphics[width=50mm]{./figs/fig-LPMethod-ans.png}
+
+$x=42$, $y=16$
+
 %%%
-\end{minipage}}
-\newpage
-\fi % \vspace*{1ex} \fi
+\end{minipage}} \fi % \vspace*{1ex} \fi
 %%% <<<<< [解答] <<<<<
-\vspace*{-5ex}
+
+%%%==================================================
+\section{設問：シンプレクス法による解法}
+%%%==================================================
+
+問\ref{sec:graphical}の問題に，シンプレクス法を適用する．以下の問いに答えなさい．
+
+\begin{enumerate}
+      %%% ----- [設問] -----
+      \item 問１　制約条件にスラック変数$\lambda_i\,\,(i=1,2)$を導入して等式に変換しなさい．
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+      $$
+      \begin{cases}
+      2x_1 + x_2 + \lambda_1 = 100 & \\
+      x_1 + 3x_2 + \lambda_2 = 90 &
+      \end{cases}
+      $$
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問２　初期状態を$(x_1, x_2)=(0, 0)$とする．このとき，基本解（$x_1$, $x_2$, $\lambda_1$, $\lambda_2$）を求めなさい．
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]
+
+      （$x_1$, $x_2$, $\lambda_1$, $\lambda_2$）=（0, 0, 100, 90）
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問３　シンプレックス規範求め，最適かどうかの判定を行いなさい．その際，シンプレクス規範に基づいた理由も述べること．
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+
+      2. 目的関数より，シンプレックス規範の式は，
+      $$
+      P - 8x_1 - 9x_2 = 0
+      $$
+      ここで，シンプレックス規範は$\omega_1=-8$，$\omega_2=-9$と，共に負であるため，この状態は最適ではない．
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問４　問３の結果に基づき，基底を入れ替える．入れ替えた後の基本解を示しなさい．
+
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+
+      $\omega_1 > \omega_2$より，$x_2$を基底に取り入れる．このとき，制約条件式を変換して
+      $$
+      \lambda_1 = 100-x_2,\,\,
+      \lambda_2 = 90-3x_2
+      $$
+      $x_2$を0から大きくすると，最初に0になるのは$\lambda_2$（$x_2$=30）より，$\lambda_2$を基底から外す．
+
+      このとき，基底は（$\lambda_1$, $x_1$），基本解は（$x_1$, $x_2$, $\lambda_1$, $\lambda_2$）=（0, 30, 100, 0）となる．
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+      %%% ----- [設問] -----
+      \item 問５　基底を入れ替えた後のシンプレクス規範を求め，最適性の判定をしなさい．
+
+      %%% >>>>> [解答] >>>>>
+      \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+      %%%
+      [解答]　
+
+      目的関数に制約条件式を代入し，$x_2$, $\lambda_2$（=0の変数）が残るように，目的関数を式変換すると，以下のようになる（詳細は後述）．
+
+      $$
+      P - 5\underline{x_1} + 3\underline{\lambda_2} - 810 = 0
+      $$
+
+      これより，シンプレクス規範は，$ω_1 = - 5 < 0$，$ω_2 = 3 > 0$，となるため，この解は最適ではない．
+
+      %%%
+      \end{minipage}} \fi % \vspace*{1ex} \fi
+      %%% <<<<< [解答] <<<<<
+\end{enumerate}
+
 
 %%%==================================================
 %%%==================================================
 %%%==================================================
 \end{document}
+
+% %%% >>>>> [解答] >>>>>
+% \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
+% %%%
+% [解答]　
+
+% %%%
+% \end{minipage}}\newpage \fi % \vspace*{1ex} \fi
+% %%% <<<<< [解答] <<<<<

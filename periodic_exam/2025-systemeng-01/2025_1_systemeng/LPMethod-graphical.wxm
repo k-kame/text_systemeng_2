@@ -1,0 +1,72 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 23.05.1 ] */
+/* [wxMaxima: comment start ]
+問４　線形計画法の図式解法
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+load(implicit_plot)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約条件（eqA ~ ）を不等式で表現（描画の都合で等式）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqA:2*X + 1*Y=100;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqB:1*X + 3*Y=90;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+目的関数を数式で表現
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eq_obj1:8*X + 9*Y = Z1;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+Z1:900;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約条件をグラフ化（目的関数含む）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+plot2d([eqA, eqB, eq_obj1],[X,0,120],[Y,0,120]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+グラフより，
+目的関数１の場合，eqA, qeB に関する制約条件の交点が最適解となるので，
+それぞれの交点の値
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+solve([eqA, eqB],[X,Y]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+が最適なx, y．
+   [wxMaxima: comment end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 23.05.1"$
