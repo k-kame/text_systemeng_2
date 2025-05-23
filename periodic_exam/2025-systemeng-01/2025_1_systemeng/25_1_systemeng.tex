@@ -37,7 +37,7 @@
 
 %%% 解答表示／非表示の切り替え
 \newif\ifshowsolve
-% \showsolvetrue
+\showsolvetrue
 
 %%%==================================================
 %%% \Header
@@ -50,7 +50,7 @@
     担当：亀山
    \end{flushright}\vspace*{0.5ex}
    \begin{center}
-    {\Large 5M　システム工学　（2025 中間試験）}
+    {\Large 5M　システム工学　中間試験（2025）}
    \end{center}
    \vspace*{0.5ex}
    \begin{flushright}
@@ -137,7 +137,7 @@
       目的関数：
 
       $$
-      \text{maximize} \quad Z = 10x + 12y
+      P = 10x + 12y
       $$
 
       制約条件：
@@ -172,19 +172,18 @@
       
       目的関数：
       $$
-      \text{maximize} \quad Z = 900x_1 + 800x_2 + 700x_3
+      P = 900x + 800y + 700z
       $$
-      ただし，$𝑥_1$：ハンバーグプレートの販売数，$𝑥_2$：グリルチキンの販売数，$𝑥_3$：ベジタブルラザニアの販売数．
 
       制約条件：
       $$
       \begin{cases}
-      0.4x_1 \leq 12 & \text{（牛ひき肉）} \\
-      0.5x_2 \leq 10 & \text{（鶏もも肉）} \\
-      0.3x_1 + 0.2x_2 + 0.6x_3 \leq 40 & \text{（野菜ミックス）} \\
-      0.1x_1 + 0.3x_3 \leq 12 & \text{（チーズ）} \\
-      x_1 + x_2 + x_3 \geq 80 & \text{（合計販売数）} \\
-      x_1, x_2, x_3 \geq 0 & \text{（非負条件）}
+      0.4x \leq 12 & \text{（牛ひき肉）} \\
+      0.5y \leq 10 & \text{（鶏もも肉）} \\
+      0.3x + 0.2y + 0.6z \leq 40 & \text{（野菜ミックス）} \\
+      0.1x + 0.3z \leq 12 & \text{（チーズ）} \\
+      x + y + z \geq 80 & \text{（合計販売数）} \\
+      x, y, z \geq 0 & \text{（非負条件）}
       \end{cases}
       $$
 
@@ -209,17 +208,17 @@
 
       目的関数：
       $$
-      \text{minimize} \quad Z = 4x_{11} + 6x_{12} + 8x_{13} + 5x_{21} + 4x_{22} + 3x_{23}
+      P = 4x_{A1} + 6x_{A2} + 8x_{A3} + 5x_{B1} + 4x_{B2} + 3x_{B3}
       $$
 
       制約条件：
       $$
       \begin{cases}
-      x_{11} + x_{12} + x_{13} \leq 1200 & \text{（A工場の生産上限）} \\
-      x_{21} + x_{22} + x_{23} \leq 1000 & \text{（B工場の生産上限）} \\
-      x_{11} + x_{21} = 700 & \text{（会場1の需要）} \\
-      x_{12} + x_{22} = 900 & \text{（会場2の需要）} \\
-      x_{13} + x_{23} = 600 & \text{（会場3の需要）}
+      x_{A1} + x_{A2} + x_{A3} \leq 1200 & \text{（A工場の生産上限）} \\
+      x_{B1} + x_{B2} + x_{B3} \leq 1000 & \text{（B工場の生産上限）} \\
+      x_{A1} + x_{B1} = 700 & \text{（会場1の需要）} \\
+      x_{A2} + x_{B2} = 900 & \text{（会場2の需要）} \\
+      x_{A3} + x_{B3} = 600 & \text{（会場3の需要）}
       \end{cases}
       $$
 
@@ -253,7 +252,7 @@
 \framebox[165mm]{\begin{minipage}{160mm}
 目的関数：
 $$
-\text{最大化} \quad Z = 8x_1 + 9x_2
+P = 8x_1 + 9x_2
 $$
 
 制約条件：
@@ -295,7 +294,7 @@ $x=42$, $y=16$
       %%% >>>>> [解答] >>>>>
       \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
       %%%
-      [解答]　
+      [解答]
       $$
       \begin{cases}
       2x_1 + x_2 + \lambda_1 = 100 & \\
@@ -312,9 +311,7 @@ $x=42$, $y=16$
       %%% >>>>> [解答] >>>>>
       \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
       %%%
-      [解答]
-
-      （$x_1$, $x_2$, $\lambda_1$, $\lambda_2$）=（0, 0, 100, 90）
+      [解答]　（$x_1$, $x_2$, $\lambda_1$, $\lambda_2$）=（0, 0, 100, 90）
 
       %%%
       \end{minipage}} \fi % \vspace*{1ex} \fi
@@ -325,9 +322,7 @@ $x=42$, $y=16$
       %%% >>>>> [解答] >>>>>
       \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
       %%%
-      [解答]　
-
-      2. 目的関数より，シンプレクス規範の式は，
+      [解答]　目的関数より，シンプレクス規範の式は，
       $$
       P - 8x_1 - 9x_2 = 0
       $$
@@ -342,9 +337,7 @@ $x=42$, $y=16$
       %%% >>>>> [解答] >>>>>
       \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
       %%%
-      [解答]　
-
-      $\omega_1 > \omega_2$より，$x_2$を基底に取り入れる．このとき，制約条件式を変換して
+      [解答]　$\omega_1 > \omega_2$より，$x_2$を基底に取り入れる．このとき，制約条件式を変換して
       $$
       \lambda_1 = 100-x_2,\,\,
       \lambda_2 = 90-3x_2
@@ -362,9 +355,7 @@ $x=42$, $y=16$
       %%% >>>>> [解答] >>>>>
       \ifshowsolve 　\\\vspace*{1ex} \framebox[165mm]{\begin{minipage}{160mm}
       %%%
-      [解答]　
-
-      目的関数に制約条件式を代入し，$x_2$, $\lambda_2$（=0の変数）が残るように，目的関数を式変換すると，以下のようになる（詳細は後述）．
+      [解答]　目的関数に制約条件式を代入し，$x_2$, $\lambda_2$（=0の変数）が残るように変換すると，以下のようになる．
 
       $$
       P - 5\underline{x_1} + 3\underline{\lambda_2} - 810 = 0
