@@ -27,7 +27,7 @@ eqA:4*X + 1*Y=12;
 
 
 /* [wxMaxima: input   start ] */
-eqB:2*X + 1*Y=10;
+eqB:2*X + 1*Y=6;
 /* [wxMaxima: input   end   ] */
 
 
