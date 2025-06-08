@@ -89,22 +89,34 @@
         \text{制約条件} & : \Sigma_{i=1}^N x_i = x \\
         \text{非負関数} & : \quad x_i \geq 0 \quad (i=1,2,\cdots,N)
     \end{align*}
-        $g_i(x_i)$が非線形関数なので，線形計画問題にはならない（逆に線形関数なら？）．
+        $g_i(x_i)$が非線形関数なので，線形計画問題にはならない\\
+        $g_i(x_i)$が線形関数であれば，線形計画問題になる（例えば$R = \Sigma_{i=1}^N c_i x_i$）．
+    \newpage
+    \topic{多元配分問題の可視化}
+
+    \begin{center}
+        \includegraphics[width=150mm]{../figs/fig-p46g-多元配分問題.png}
+    \end{center}
+
     \item {\bf 関数方程式：}
     \begin{align*}
-        (N=1) & \quad & f_1(x) = & g_1(x_1) \\
-        (N=2) & \quad & R_2 = & g_1(x - x_2) + g_2(x_2) \\
-              & \quad & f_2(x) = & \text{max}_{x_2} [ g_1(\underbrace{x - x_2}_{=x_1}) + g_2(x_2) ] \\
-              & \quad & & （x_2が決まるとx_1も決まるので）Rを最大にするx_2を求めればよい \\
-        (N=3) & \quad & R_3 = & g_3(x_3) + g_2(x_2) + g_1(x - x_2 - x_3) \\
-              & \quad & f_3(x) = & \text{max}_{x_2, x_3} [R_3] \\
+        (N=1) & \quad & 最大利益：f_1(x) = & g_1(x_1) \\
+              %%% -----
+        (N=2) & \quad & 利益：R = & g_1(x - x_2) + g_2(x_2) \\
+              & \quad & 最大利益：f_2(x) = & \text{max}_{x_2} R = \text{max}_{x_2} [ g_2(x_2) + g_1(\underbrace{x - x_2}_{=x_1}) ] \\
+              & \quad & & Rを最大にするx_2を求めればよい \\
+              %%% -----
+        (N=3) & \quad & 利益：R = & g_3(x_3) + g_2(x_2) + g_1(x - x_2 - x_3) \\
+            %   & \quad & & 第3段階で x_3 使用したとき，前段階の最大利益を f_2(x-x_2) とすると\\
+              & \quad & 最大利益：f_3(x) = & \text{max}_{x_2, x_3} R \\
               & \quad & = & \text{max}_{x_2, x_3} [g_3(x_3) + g_2(x_2) + g_1(\underbrace{x - x_2 - x_3}_{=x_1})] \\
-              & \quad & & g_1, g_2 はx_3の関数ではないので \\
-              & \quad & = & \text{max}_{x_2, x_3} [g_3(x_3) + \text{max}_{x_2} [ g_2(x_2) + g_1(x - x_2 - x_3)]] \\
-              & \quad & = & \text{max}_{x_2, x_3} [ g_3(x_3) + f_2(x-x_3) ] \\
-              & \quad & & f_2(\cdot) は最大（値）で，x_2の関数ではないので \\
+% 
+% 
+% 
+              & \quad & & g_3(\cdot) は明にx_2の関数ではないので \\
+              & \quad & = & \text{max}_{x_3} [g_3(x_3) + \text{max}_{x_2} [ g_2(x_2) + g_1(x - x_2 - x_3)]] \\
               & \quad & = & \text{max}_{x_3} [ g_3(x_3) + f_2(x-x_3) ] \\
-         (N)  & \quad & & 同様に考えれば，以下の漸化式が得られる． \\
+         (N)  & \quad & & 同様に，以下の漸化式が得られる． \\
               & \quad & = & \text{max}_{x_N} [ g_N(x_N) + f_{N-1}(x-x_N) ], \quad f_1(x) = g_1(x)
     \end{align*}
 \end{enumerate}
@@ -152,18 +164,22 @@
 \end{description}
 
 \newpage
-\topic{多元配分問題の可視化}
-
-\begin{center}
-    \includegraphics[width=150mm]{../figs/fig-p46g-多元配分問題.png}
-\end{center}
-
-\newpage
-\topic{（３）作表による解法／（４）最適解の導出}
+\topic{（３）作表による解法}
 
 \begin{center}
     \includegraphics[width=150mm]{../figs/fig-2-8-lined.png}
 \end{center}
+
+\begin{itemize}
+    \item 
+\end{itemize}
+
+\topic{（４）最適解の導出}
+
+\begin{itemize}
+    \item 51が最大値であり，このとき，過程より，x3=2, x2=1, x1=2
+\end{itemize}
+(参考：02\_optimization\_dptable\_p49table2\_8.ppf)
 
 %%%--------------------------------------------------
 \newpage
