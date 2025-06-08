@@ -183,17 +183,104 @@
 
 %%%--------------------------------------------------
 \newpage
-\subsection*{多段階配分問題}
+\subsection*{i 多段階配分問題}
 %%%--------------------------------------------------
 
-\begin{enumerate}
-    \item {\bf 問題}
-    \item {\bf 定式化}
-    \item {\bf 関数方程式}
-    \item {\bf 最適配分計画の導出}
-\end{enumerate}
+限られた資金・資材などを，時間の経過に従って運用する問題
+
+%%%--------------------
+\subsubsection*{（１）問題／（２）定式化}
+
+\begin{itemize}
+    \item 初期資金 $x_0$ を事業 I と II に投資し、$N$年後の収益を最大化する．
+    \item 事業 I に $y_0$ 投資すると，$g(y_0)$ が得られる。
+    \item 事業 II に $x_0-y_0$ 投資すると，$h(x_0-y_0)$ が得られる。
+    \item 投資後の資金は一部減少して，$x_{1} = ay_0+b(x_0-y_0)$ となる。($0\leq a, b \leq 1$)
+    \item $N$ 年後の総収益は $\sum_{i=0}^{N-1} \left( g(y_i) + h(x_i - y_i) \right)$ となる．
+\end{itemize}
+(注：テキストに対し，$x\rightarrow x_0$，$y\rightarrow y_0$としている)
+
+\begin{align*}
+    \text{目的関数} & : R_N = \sum_{i=0}^{N-1} \left( g(y_i) + h(x_i - y_i) \right) \\
+    \text{制約条件} & : x_{i+1} = a x_i + b (x_i - y_i) \quad (i=0,1,\cdots,N-1)\\
+    & \quad y_i \geq 0, \quad x_i \geq 0
+\end{align*}
+
+%%%--------------------
+\subsubsection*{（３）関数方程式}
+% 
+\setcounter{equation}{0}
+\begin{align}
+    (N=1)  & \nn
+    f_1(x_0) & = \text{max}_{0 \leq y_0 \leq x_0} \left[ g(y_0) + h(x_0 - y_0) \right] \\
+    %%%-----
+    (N=2)  & \nn
+    f_2(x_0) & = \text{max}_{y_0, y_1} \left[ g(y_0)+h(x_0-y_0) + g(y_1)+h(x_1-y_1) \right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1}\left[ g(y_1)+h(x_1-y_1) \right]\right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_1(x_1) \right] \\
+        %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_1(ay_0+b(x_0-y_0)) \right] \\
+    %%%-----
+    (N=3)  & \nn
+    f_3(x_0) & = \text{max}_{y_0, y_1, y_2} \left[ g(y_0)+h(x_0-y_0) + g(y_1)+h(x_1-y_1) + g(y_2)+h(x_2-y_2) \right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1, y_2} \left[ g(y_1)+h(x_1-y_1) + g(y_2)+h(x_2-y_2) \right]\right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_2(x_2)\right] \\
+        %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_2(ay_0+b(x_0-y_0))\right] \\
+        %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1} \left[g(y_1)+h(x_1-y_1) + \text{max}_{y_2} \left[g(y_2)+h(x_2-y_2) \right]\right]\right] \\
+    % 
+    %%%-----
+    (N)    & \nn
+    f_N(x_0) 
+           & = \text{max}_{y_0, y_1, \cdots, y_{N-1}} \left[ g(y_0)+h(x_0-y_0) + \cdots + g(y_{N-1})+h(x_{N-1}-y_{N-1}) \right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_{N-1}(x_{N-1}) \right]
+        %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_{N-1}(a y_0 + b (x_0 - y_0)) \right]
+\end{align}
+
+\newpage
+
+「最初の配分 $y_0$ がどうであれ、残りの$N-1$年間は、$y_0$という配分によってもたらされる残存資金$ay_0+b(x_0-y_0)$に対して最適に配分されなければならない」ことを表現．
+
+\begin{center}
+    \includegraphics[width=150mm]{../figs/fig-p50-多段階配分問題.png}
+\end{center}
+
+%%%--------------------
+\newpage
+\subsubsection*{（４）最適配分計画の導出}
+
+(３)で求めた関数方程式を，改めて，以下のように整理する．
+
+\setcounter{equation}{0}
+\begin{align}
+    (N=1)  & \nonumber\nn
+    V_1(x_0) & = \text{max}_{y_0} \left[ g(y_0) + h(x_0 - y_0) \right] \\
+    %%%-----
+    (N=2)  & \nn
+    f_2(x_0) & = \text{max}_{y_0, y_1} \left[ g(y_0)+h(x_0-y_0) + g(y_1)+h(x_1-y_1) \right] \nn
+           & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1}\left[ g(y_1)+h(x_1-y_1) \right]\right] \nn
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_1(x_1) \right] \nn
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_1(ay_0+b(x_0-y_0)) \right] \\
+    % %%%-----
+    % (N=3)  & \nn
+    % f_3(x_0) & = \text{max}_{y_0, y_1, y_2} \left[ g(y_0)+h(x_0-y_0) + g(y_1)+h(x_1-y_1) + g(y_2)+h(x_2-y_2) \right] \nn
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1, y_2} \left[ g(y_1)+h(x_1-y_1) + g(y_2)+h(x_2-y_2) \right]\right] \nn
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_2(x_1)\right] \nn
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_2(ay_0+b(x_0-y_0))\right] \\
+    %     %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + \text{max}_{y_1} \left[g(y_1)+h(x_1-y_1) + \text{max}_{y_2} \left[g(y_2)+h(x_2-y_2) \right]\right]\right] \\
+    % % 
+    % %%%-----
+    % % \newpage
+    % (N)    & \nn
+    % f_N(x_0) 
+    %        & = \text{max}_{y_0, y_1, \cdots, y_{N-1}} \left[ g(y_0)+h(x_0-y_0) + \cdots + g(y_{N-1})+h(x_{N-1}-y_{N-1}) \right] \nn
+    %     %    & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_{N-1}(x_N) \right] \\
+    %        & = \text{max}_{y_0} \left[ g(y_0)+h(x_0-y_0) + f_{N-1}(a y_0 + b (x_0 - y_0)) \right]
+\end{align}
+
+
+
 
 %%%--------------------------------------------------
+\newpage
 \subsection*{演習問題2}
 %%%--------------------------------------------------
 
