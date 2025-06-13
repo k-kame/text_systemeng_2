@@ -1,0 +1,95 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.06.6 ] */
+/* [wxMaxima: comment start ]
+2024　システム工学　期末試験　線形計画問題
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約関数の定義
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+M_1:x_1+2*x_2=16;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2a(x_1):=rhs((solve(M_1, x_2))[1]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2a(x_1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+M_2:x_1+x_2=10;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2c(x_1):=rhs((solve(M_2, x_2))[1]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2c(x_1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+M_3:3*x_1+x_2=24;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2b(x_1):=rhs((solve(M_3, x_2))[1]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+x_2b(x_1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+目的関数（P=60とした例）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+obj(x_1):=-3/4*x_1+15;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約関数のグラフ化
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+plot2d([x_2a(x_1),x_2c(x_1),x_2b(x_1),obj(x_1)],[x_1,0,20]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+交点の計算
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+solve([M_1, M_2],[x_1, x_2]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+solve([M_2, M_3],[x_1, x_2]);
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.06.6"$

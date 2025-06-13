@@ -1,0 +1,98 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 23.05.1 ] */
+/* [wxMaxima: comment start ]
+【システム工学課題】線形計画問題の図式解法
+（須賀，システム工学，コロナ社（1981）p.127 練習問題3.2）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+load(implicit_plot)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約条件を不等式で表現（描画の都合で等式）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: comment start ]
+ビタミンA/B/C/D：
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqA:4*X + 1*Y=12;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqB:2*X + 1*Y=6;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqC:7*X + 10*Y=70;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eqD:1*X + 3*Y=15;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+目的関数を数式で表現
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+eq_obj1:50*X + 100*Y = Z1;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+Z1:1500;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+制約条件をグラフ化（目的関数含む）
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+plot2d ([eqA,eqB,eqC,eqD,eq_obj1], [X,0,20], [Y,0,20]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+グラフより，
+目的関数１の場合ビタミンC, Dに関する制約条件の交点が最適解となる．
+ここで，交点の値は，
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+solve([eqC, eqD],[X,Y]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: comment start ]
+が最適な配合である（家畜一頭が食べる飼料の量）．
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: comment start ]
+このとき，コストは，
+   [wxMaxima: comment end   ] */
+
+
+/* [wxMaxima: input   start ] */
+float(rhs((%[1])[1])*50+rhs((%[1])[2])*100);
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 23.05.1"$
