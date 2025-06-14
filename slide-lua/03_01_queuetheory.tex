@@ -1,0 +1,267 @@
+%%%--------------------------------------------------
+\subsection{客の到着とサービスの記述}
+%%%--------------------------------------------------
+
+%%%--------------------
+\subsubsection*{a. 待ち行列}
+%%%--------------------
+
+\begin{itemize}
+    \item 行列をつくって順番を待つ現象。
+    \item あるサービスを要求して順番を待つ客の行列の長さ，待ち時間の長さなどの混雑の度合いを扱う数学的技法。
+\end{itemize}
+
+例： p.88 問題　3.2 
+
+\sep
+
+%%%--------------------
+\subsubsection*{b. 客と窓口}
+%%%--------------------
+
+\begin{itemize}
+    \item 問題は「サービスを提供する窓口」と「多数の客の流れ」からなる
+\end{itemize}
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics*[width=100mm]{../figs/fig-3-1.png}
+\end{figure*}
+
+\begin{tabular}{lll} \hline
+    問題 & 客 & 窓口 \\ \hline
+    システム管理問題 & 故障の発生 & 保安要員 \\
+    機械修理 & 機械 & 修理工 \\
+    交通システム & 自動車 & 信号，料金所のゲート \\
+     & 船舶 & 港湾施設 \\ \hline
+\end{tabular}
+
+\sep
+
+%%%--------------------
+\subsubsection*{c. 客の到着とサービス}
+%%%--------------------
+
+\begin{itemize}
+    \item 待ち行列の問題を記述するには，「客の到着の仕方」と「サービス時間と窓口の数」を規定する必要がある
+    \item 「到着人数の分布」，「サービス時間の分布」を，数式的に表示しなければならない
+    \item 「平均待ち時間」．「待たされる確率」などを求める
+\end{itemize}
+
+\sep
+
+%%%--------------------
+\subsubsection*{d. ポアソン到着}
+%%%--------------------
+
+\begin{itemize}
+    \item ポアソン到着：ポアソン分布に従う到着の仕方
+    \item ポアソン分布：単位時間・空間あたりの希な事象の分布を表す
+    \item ポアソン到着する事象において，「$t$ 時間内に $n$ 人到着する確率」は，
+        \begin{align*}
+            & p_n(t) = \frac{(\lambda t)^n}{n!} e^{-\lambda t} \quad \lambda: 単位時間当たりの客の平均到着数
+        \end{align*}
+\end{itemize}
+
+注：数理統計学で出てくるポアソン分布の式は以下：
+\begin{align*}
+    & P(X=k) = \frac{\lambda^k}{k!} e^{-\lambda} \\
+    & (\lambda: 所与の区間内で発生する事象の期待発生回数，k: 事象の発生回数)
+\end{align*}
+つまり，$p_n(t)$は，$k \rightarrow n$，$\lambda \rightarrow \lambda t$とした場合の式（何故$t$が引数?）．
+
+\topic{例：$t=1$, $\lambda=2$としたときの，$n=1,2,\cdots,10$の到着確率}
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics*[width=100mm]{../figs/fig-poissonditribution.png}
+    % \caption{$t=1$, $\lambda=1$としたときの，$n=1,2,\cdots,10$の到着確率}
+\end{figure*}
+
+\sep
+
+%%%--------------------
+\subsubsection*{e. 到着時間の分布}
+%%%--------------------
+
+\begin{itemize}
+    \item ポアソン到着する事象において，客の到着時間間隔$\tau$は，
+        \begin{align*}
+            & f(\tau) = \lambda e^{-\lambda t}\quad (t \geq 0)
+        \end{align*}
+\end{itemize}
+
+\topic{例：$t=1$, $\lambda=2$としたときの，$\tau=1,2,\cdots,10$の到着時間の分布}
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics*[width=100mm]{../figs/fig-poisson-ex-distribution.png}
+    % \caption{$t=1$, $\lambda=1$としたときの，$n=1,2,\cdots,10$の到着確率}
+\end{figure*}
+
+\sep
+
+%%%--------------------
+\subsubsection*{f. ポアソン分布$p_n(t)$の導出}
+%%%--------------------
+
+$t$ 時間内に $n$ 人が到着する確率 $p_n(t)$ を求める
+
+% \begin{itemize}
+    % \item $\lambda \Delta t$: $\Delta t$ 時間内に 1 人の客が到着する確率
+    % \item t 時間内に $n$ 人が到着する確率 $p_n(t)$ を求める \\
+% \end{itemize}
+
+時間間隔 $t + \Delta t$ 内に $n$ 人到着する確率 $p_n(t + \Delta t)$ は、2つの排反事象の和で表される
+（注：$n \geq 0$, $\Delta t$ 内に 2 人以上の客が到着する確率は無視する）．
+\begin{align*}
+    p_n(t+\Delta t) 
+        & = \text{Prob} \left\{ t 時間内に n 人到着し，その後 \Delta t 時間内に 1 人も到着しない \right\} \\
+        & + \text{Prob} \left\{ t 時間内に (n - 1) 人到着し，その後 \Delta t 時間内に 1 人到着する \right\} \\
+        & = p_n(t)(1 - \lambda \Delta t) + p_{n-1}(t) \lambda \Delta t
+\end{align*}
+
+したがって，
+\[
+\frac{p_n(t + \Delta t) - p_n(t)}{\Delta t}
+= - \lambda p_n(t) + \lambda p_{n-1}(t)
+\]
+
+$\Delta t \to 0$ として，
+\[
+\frac{d p_n(t)}{d t} = -\lambda p_n(t) + \lambda p_{n-1}(t)
+\]
+
+なお，$n = 0$ の場合は，$(n - 1)$人到着は起こりえないので第二項は0．よって，
+\begin{align*}
+p_0(t + \Delta t) & = p_0(t)(1 - \lambda \Delta t) \\
+\frac{d p_0(t)}{dt} & = -\lambda p_0(t)    
+\end{align*}
+
+\sep
+
+%%%--------------------
+\subsubsection*{g. 微分方程式の解}
+%%%--------------------
+\begin{align*}
+\frac{d p_n(t)}{d t} & = -\lambda p_n(t) + \lambda p_{n-1}(t) \\
+\frac{d p_0(t)}{dt} & = -\lambda p_0(t)    
+\end{align*}
+
+をラプラス変換して，
+\begin{align*}
+    sP_n(s) - p_n(0) & = -\lambda P_n(s) + \lambda P_{n-1}(s)  \\
+    sP_0(s) - p_0(0) & = -\lambda P_0(s) 
+\end{align*}
+$t=0$ではだれも到着していないので，$p_0(0)=1$，$p_n(0)=0$．よって，
+\begin{align*}
+    P_0(s) & = \frac{1}{s + \lambda} \\
+    P_n(s) & = \frac{\lambda}{s + \lambda} P_{n-1}(s) 
+    = \left( \frac{\lambda}{s + \lambda}\right)^2 P_{n-2}(s) 
+    = \cdots 
+    = \left( \frac{\lambda}{s + \lambda}\right)^{n} P_{0}(s)
+    = \frac{\lambda^{n}}{\left(s + \lambda\right)^{n+1}} 
+\end{align*}
+ラプラス逆変換して
+\[
+p_n(t) = \frac{(\lambda t)^n}{n!} e^{-\lambda t}.
+\]
+
+\sep
+
+%%%--------------------
+\subsubsection*{h. 指数分布の導出（「e. 到着時間の分布」の導出）}
+%%%--------------------
+
+\noindent 「到着時間間隔が$\tau$である確率」\\
+\indent ＝ （１）時刻$\tau$まで1人も到着しない確率 ×（２）（$\tau$, $\tau+\delta\tau$）の間に1人到着する確率
+
+\begin{description}
+    \item[（１）] 
+        \begin{align*}
+            p_0(\tau) = \frac{(\lambda \tau)^0}{0!} e^{-\lambda \tau} = e^{-\lambda \tau}
+        \end{align*}
+    \item[（２）] 
+        \begin{align*}
+            1 - p_0(d\tau) = 1 - e^{-\lambda \tau} \simeq \lambda d\tau 
+            \quad \left( since\, e^{-\lambda \, d\tau} = 1 - \lambda \, d\tau + \frac{(\lambda \, d\tau)^2}{2!} - \frac{(\lambda \, d\tau)^3}{3!} + \cdots \right)
+        \end{align*}
+\end{description}
+よって，確率，および，確率密度関数は，
+\begin{align*}
+    f(\tau) d\tau & = \lambda d\tau e^{-\lambda \tau} \\
+    f(\tau) & = \lambda e^{-\lambda \tau}
+\end{align*}
+
+\sep
+
+%%%--------------------
+\subsubsection*{i. 平均到着率}
+%%%--------------------
+
+\begin{itemize}
+    \item 平均到着数（時間間隔$\tau$の平均）＝$ \int_0^\infty 時間間隔 \times 確率（密度） d\tau $で求まる
+    \[
+        E\left\{ \tau \right\} = \int_0^\infty \tau f(\tau) d\tau = \frac{1}{\lambda}
+    \]
+\end{itemize}
+
+平均到着数が$1/\lambda$となっているので，$\lambda$は「平均到着率」と呼ばれる．
+
+\sep
+
+%%%--------------------
+\subsubsection*{j. 指数分布サービス／k. サービス率／l. サービスを終えて出ていく客の分布}
+%%%--------------------
+
+（※ サービス時間もポアソン分布に従うとするので，以降は到着時間で求めた結果を利用）
+
+\topic{指数分布サービス}
+\begin{align*}
+    f(\tau) = \mu e^{-\mu \tau}
+\end{align*}
+$\tau$: サービス占有時間，$\mu$: 単位時間にサービスを受ける平均客数\\
+（到着時間と同じ記号で紛らわしいが，テキストに合わせる）
+
+\topic{平均サービス時間}
+\begin{align*}
+    E\left\{ \tau \right\} = \int_0^\infty \tau f(\tau) d\tau = \frac{1}{\mu}
+\end{align*}
+
+\topic{$t$時間内にサービスを終えて出ていく客$n$の分布}
+\begin{align*}
+    p_n(t) = \frac{(\mu t)^n}{n!} e^{-\mu t}
+\end{align*}
+
+% %%%--------------------
+% \subsubsection*{k. サービス率}
+% %%%--------------------
+
+% %%%--------------------
+% \subsubsection*{l. サービスを終えて出ていく客の分布}
+% %%%--------------------
+
+% %%%--------------------
+% \subsubsection*{m. アーラン分布サービス}
+% %%%--------------------
+
+% \begin{itemize}
+%     \item 
+% \end{itemize}
+
+\sep
+
+%%%--------------------
+\subsubsection*{n. ケンドールの記号}
+%%%--------------------
+
+待ち行列のモデルを，A/B/s という形で表したもの．
+
+\begin{description}
+    \item [(A)] 客の到着分布（M:指数分布，E:アーラン分布，G:一般分布）
+    \item [(B)] 客の到着の仕方（M:指数分布，E:アーラン分布，G:一般分布）
+    \item [(s)] 窓口の数（数値）
+\end{description}
+
+p.76 3.2[a] は M/M/1 という形で表される．
+
