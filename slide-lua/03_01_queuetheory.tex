@@ -3,15 +3,13 @@
 %%%--------------------------------------------------
 
 %%%--------------------
-\subsubsection*{a. 待ち行列}
+\subsubsection*{a. 待ち行列} 
 %%%--------------------
 
 \begin{itemize}
-    \item 行列をつくって順番を待つ現象。
+    \item 行列をつくって順番を待つ現象（例： p.88 問題　3.2 ）
     \item あるサービスを要求して順番を待つ客の行列の長さ，待ち時間の長さなどの混雑の度合いを扱う数学的技法。
 \end{itemize}
-
-例： p.88 問題　3.2 
 
 \sep
 
@@ -23,18 +21,36 @@
     \item 問題は「サービスを提供する窓口」と「多数の客の流れ」からなる
 \end{itemize}
 
-\begin{figure*}[h]
-    \centering
-    \includegraphics*[width=100mm]{../figs/fig-3-1.png}
-\end{figure*}
+\begin{minipage}{270mm}
+    \begin{tabular}{cl}
+        \begin{minipage}{140mm}
+            \begin{tabular}{lll} \hline
+                問題 & 客 & 窓口 \\ \hline
+                システム管理問題 & 故障の発生 & 保安要員 \\
+                機械修理 & 機械 & 修理工 \\
+                交通システム & 自動車 & 信号，料金所のゲート \\
+                & 船舶 & 港湾施設 \\ \hline
+            \end{tabular}
+        \end{minipage}    
+        &
+        \begin{minipage}{130mm}
+            \includegraphics*[width=100mm]{../figs/fig-3-1.png}
+        \end{minipage}
+    \end{tabular}   
+\end{minipage}
 
-\begin{tabular}{lll} \hline
-    問題 & 客 & 窓口 \\ \hline
-    システム管理問題 & 故障の発生 & 保安要員 \\
-    機械修理 & 機械 & 修理工 \\
-    交通システム & 自動車 & 信号，料金所のゲート \\
-     & 船舶 & 港湾施設 \\ \hline
-\end{tabular}
+% \begin{figure*}[h]
+%     \centering
+%     \includegraphics*[width=100mm]{../figs/fig-3-1.png}
+% \end{figure*}
+
+% \begin{tabular}{lll} \hline
+%     問題 & 客 & 窓口 \\ \hline
+%     システム管理問題 & 故障の発生 & 保安要員 \\
+%     機械修理 & 機械 & 修理工 \\
+%     交通システム & 自動車 & 信号，料金所のゲート \\
+%      & 船舶 & 港湾施設 \\ \hline
+% \end{tabular}
 
 \sep
 
@@ -81,6 +97,7 @@
 \sep
 
 %%%--------------------
+\newpage
 \subsubsection*{e. 到着時間の分布}
 %%%--------------------
 
@@ -102,6 +119,7 @@
 \sep
 
 %%%--------------------
+\newpage
 \subsubsection*{f. ポアソン分布$p_n(t)$の導出}
 %%%--------------------
 
