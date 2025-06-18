@@ -1,86 +1,184 @@
 %%%--------------------------------------------------
 \subsection{窓口が複数個の待ち行列}
 %%%--------------------------------------------------
-
 %%%--------------------
-\subsubsection*{a. 1個の窓口によるサービス}
+\subsubsection*{a. 複数個の窓口によるサービス}
 %%%--------------------
+\begin{minipage}{270mm}
+    \begin{tabular}{cl}
+        \begin{minipage}{135mm}
+          \centering
+          \includegraphics[width=120mm]{../figs/fig-3-5.png}
+        \end{minipage}    
+        &
+        \begin{minipage}{135mm}
+          \centering
+          \includegraphics[width=100mm]{../figs/fig-3-4.png}
+        \end{minipage}
+    \end{tabular}   
+\end{minipage}
 
-同じサービスを提供する窓口が複数個（$s$ 個）ある場合を考える．到着した客は行列の最後尾に並んで順番を待つ．どこかの窓口が空けば，行列の先頭者がサービスを受けるものとする．
-
-系内にいる客数を $n$ とすると，次の 2 つの場合がある．
-
+窓口が$s$個ある場合を考える．
 \begin{itemize}
-  \item[i)] $n < s$ のとき，新しく到着した客は空いた窓口でサービスを受ける．
-  \item[ii)] $n \geq s$ のとき，$n-s$ 人は待ち行列を作り，新しく到着した客は行列の最後尾に並ぶ．
+  \item 到着した客は，行列の最後尾に並ぶ
+  \item 行列の先頭者がサービスを受ける
 \end{itemize}
 
-いま，1 個の窓口のサービス率を $\mu$ とすると，この窓口の平均サービス率 $\mu_n$ は
+\newpage
+\topic{場合分け}
 
-\[
-\mu_n =
-\begin{cases}
-n \mu & (n < s) \\
-s \mu & (n \geq s)
-\end{cases}
-\]
+系内客数を$n$とすると，次の2つの場合がある
+\begin{itemize}
+  \item[i)] $n<s$: 新しく到着した客は，空いた窓口でサービスを受ける
+  \item[ii)] $n\geq s$: $n-s$人は待ち行列を作り，新しく到着した客は行列の最後尾に並ぶ
+\end{itemize}
 
-と表わせる．また，平衡状態が存在するための条件は $\lambda / s \mu < 1$ である．
+\topic{窓口のサービス率}
+
+\begin{itemize}
+  \item 1個の窓口のサービス率を$\mu$ とすると，窓口全体の平均サービス率$\mu_n$は
+    \[
+    \mu_n =
+    \begin{cases}
+    n \mu & (n < s) (※)\\
+    s \mu & (n \geq s)
+    \end{cases}
+    \]
+    (※) 客が$n$個の窓口でサービスを受け，$s-n$個の窓口が空いている．誰も並んでいない．$n$は変動する（$\cdots n-1$, $n$, $n+1 \cdots$）
+  \item 平衡状態が存在するための条件: $\lambda / s \mu < 1$
+\end{itemize}
 
 %%%--------------------
 \subsubsection*{b. 確率分布の微分方程式}
 %%%--------------------
 
-前節と同じような手順で確率分布を求める．
+窓口における確率分布$P_n(t)$を求める．
 
-$t + \Delta t$ で客数が $n$ である確率 $P_n(t + \Delta t)$ は，
-\begin{itemize}
-  \item[i)] $n = 0$
-  \item[ii)] $0 < n < s$
-  \item[iii)] $n \geq s$
-\end{itemize}
-の3つの場合に分けて考える必要がある．
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=100mm]{../figs/fig-3-4.png}
+% \end{figure}
 
-\begin{itemize}
-  \item[i)] $n = 0$ のときは
+窓口が複数ある場合，$t+\Delta t$で客数が$n$である確率$P_n(t + \Delta t)$は，3つの場合に分けて考えなければならない
+
+\begin{description}
+  \item[i) 誰もいない場合:] $n = 0$
+  \item[ii) 客数が窓口数より少ない場合:] $0 < n < s$
+  \item[iii) 客数が窓口数より多い場合:] $n \geq s$
+\end{description}
+
+\begin{description}
+  \item[i) 誰もいない場合:] $n = 0$ のときは，(3.12)式と同様に，
   \[
   \frac{dP_0(t)}{dt} = -\lambda P_0(t) + \mu P_1(t) \tag{3・28}
   \]
 
-  \item[ii)] $0 < n < s$ の場合は，$\mu_n = n\mu$ であることを考慮すれば
-  \[
-  \frac{dP_n(t)}{dt} = -(\lambda + n\mu) P_n(t) + \lambda P_{n-1}(t) + (n+1)\mu P_{n+1}(t) \tag{3・29}
-  \]
-
-  \item[iii)] $n \geq s$ の場合は，$\mu_n = s\mu$ であるから
+  \item[iii) 客数が窓口数より多い場合:] $n \geq s$ の場合は，$\mu_n = s\mu$ であるから
   \[
   \frac{dP_n(t)}{dt} = -(\lambda + s\mu) P_n(t) + \lambda P_{n-1}(t) + s\mu P_{n+1}(t) \tag{3・30}
   \]
-\end{itemize}
 
-となる．
+  \item[ii) 客数が窓口数より少ない場合:] $0 < n < s$ の場合は$\mu_n = n\mu$ であることを考慮すれば，
+  
+  \begin{align*}
+    P_n(t + \Delta t)
+    & = \text{(1) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ まで } n \text{ 人存在し，} \Delta t \text{ 間に 1 人も到着せず，} \\
+    \Delta t \text{ 間に 1 人もサービスを終えない}
+    \end{array}
+    \right\}\\
+    & + \text{(2) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } (n-1) \text{ 人存在し，} \Delta t \text{ 間に 1 人の客が到着し，} \\
+    \Delta t \text{ 間に 1 人もサービスを終えない}
+    \end{array}
+    \right\} \\
+    & + \text{(3) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } (n+1) \text{ 人存在し，} \Delta t \text{ 間に 1 人も到着せず，} \\
+    \Delta t \text{ 間に 1 人がサービスを終えて出てゆく}
+    \end{array}
+    \right\} \\
+    & + \text{(4) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } n \text{ 人存在し，} \Delta t \text{ 間に 1 人の客が到着し，} \\
+    \Delta t \text{ 間に 1 人がサービスを終えて出てゆく}
+    \end{array}
+    \right\}\\[0.5ex]
+    % %%%---------------------
+    % & = P_{n}(t) \cdot (1-\lambda \Delta t) \cdot (1 - n\mu \Delta t) \quad\quad P_n(t)では処理能力は n\mu\\[0.5ex]
+    % & + P_{n-1}(t) \cdot \lambda \Delta t \cdot (1 - (n-1)\mu\Delta t ) \quad P_(n-1)(t)では (n-1)\mu\\[0.5ex]
+    % & + P_{n+1}(t) \cdot (1-\lambda \Delta t) \cdot (n+1)\mu\Delta t \quad P_(n+1)(t)では (n+1)\mu\\[0.5ex]
+    % & + p_{n}(t) \cdot \lambda\Delta t \cdot n\mu \Delta t \\[0.5ex]
+    % %%%---------------------
+    % & = P_{n}(t) \cdot (1 - \lambda \Delta t - n\mu \Delta t + n\mu \Delta t \cdot \lambda \Delta t)  \\[0.5ex]
+    % & + P_{n-1}(t) \cdot (\lambda \Delta t - \lambda \Delta t \cdot (n-1)\mu\Delta t )\\[0.5ex]
+    % & + P_{n+1}(t) \cdot \{ (n+1)\mu\Delta t - \lambda \Delta t (n+1)\mu\Delta t\} \\[0.5ex]
+    % & + p_{n}(t) \cdot \lambda\Delta t \cdot n\mu \Delta t
+  \end{align*}
 
+% \begin{table}[b]
+%   \centering
+  % \caption{状態遷移の場合分け}
+  {状態遷移の場合分け}\\
+  \begin{tabular}{cccc}\hline
+    & 現状 & 到着 & 離脱 \\ \hline
+    (1) & $n$ & 0 & 0 \\
+    (2) & $n-1$ & 1 & 0 \\
+    (3) & $n+1$ & 0 & 1 \\
+    (4) & $n$ & 1 & 1 \\ \hline
+  \end{tabular}
+% \end{table}
+
+\begin{align*}
+    P_n(t + \Delta t)
+    & = P_{n}(t) \cdot (1-\lambda \Delta t) \cdot (1 - n\mu \Delta t) \quad\quad P_n(t)では処理能力は n\mu\\[0.5ex]
+    & + P_{n-1}(t) \cdot \lambda \Delta t \cdot (1 - (n-1)\mu\Delta t ) \quad P_(n-1)(t)では (n-1)\mu\\[0.5ex]
+    & + P_{n+1}(t) \cdot (1-\lambda \Delta t) \cdot (n+1)\mu\Delta t \quad P_(n+1)(t)では (n+1)\mu\\[0.5ex]
+    & + p_{n}(t) \cdot \lambda\Delta t \cdot n\mu \Delta t \\[0.5ex]
+    %%%-----
+    & = P_{n}(t) \cdot (1 - \lambda \Delta t - n\mu \Delta t) 
+    + P_{n-1}(t) \cdot  (\lambda \Delta t) \\[0.5ex]
+    & + P_{n+1}(t) \cdot (n+1)\mu\Delta t
+    + o(\Delta t) \\[0.5ex]
+    %%%-----
+    & よって，\\[0.5ex]
+    %%%-----
+    \frac{P_n(t + \Delta t) - P_{n}(t)}{\Delta t}
+    &
+    = -(\lambda + n\mu)P_{n}(t) 
+    + \lambda P_{n-1}(t)
+    + (n+1)\mu P_{n+1}(t)
+    + \frac{o(\Delta t)}{\Delta t} \\[0.5ex]
+    %%%-----
+    & t\rightarrow \infty として\\[0.5ex]
+    %%%-----
+    \frac{dP_n(t)}{dt}
+    &
+    = -(\lambda + n\mu)P_{n}(t) + \lambda P_{n-1}(t) + (n+1)\mu P_{n+1}(t) \tag{3・29}
+  \end{align*}
+\end{description}
 
 %%%--------------------
+\newpage
 \subsubsection*{c. 定常分布}
 %%%--------------------
 
-定常状態では $t$ に無関係であるから，$\frac{dP_n}{dt} = 0$ として
-
+定常状態では $t$ に無関係であるから，(3.28)~(3.30)において，$\frac{dP_n(t)}{dt} = 0$ として
+% 
 \begin{align}
 (n+1)\mu P_{n+1} &= (\lambda + n\mu) P_n - \lambda P_{n-1} \quad (n < s) \tag{3・31} \\
 s\mu P_{n+1} &= (\lambda + s\mu) P_n - \lambda P_{n-1} \quad (n \geq s) \tag{3・32} \\
 \mu P_1 &= \lambda P_0 \tag{3・33}
 \end{align}
-
-となる．これを逐次解いて $P_n$ の表示式を求める．
+% 
+これを逐次解いて $P_n$ の表示式を求める．
 
 
 %%%--------------------
 \subsubsection*{d. 確率分布の導出}
 %%%--------------------
-
-\subsubsection*{d. 確率分布の導出}
 
 式（3・33）より
 \[
