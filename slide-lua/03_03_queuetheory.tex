@@ -70,12 +70,12 @@
 \begin{description}
   \item[i) 誰もいない場合:] $n = 0$ のときは，(3.12)式と同様に，
   \[
-  \frac{dP_0(t)}{dt} = -\lambda P_0(t) + \mu P_1(t) \tag{3・28}
+  \frac{dP_0(t)}{dt} = -\lambda P_0(t) + \mu P_1(t) \tag{3.28}
   \]
 
   \item[iii) 客数が窓口数より多い場合:] $n \geq s$ の場合は，$\mu_n = s\mu$ であるから
   \[
-  \frac{dP_n(t)}{dt} = -(\lambda + s\mu) P_n(t) + \lambda P_{n-1}(t) + s\mu P_{n+1}(t) \tag{3・30}
+  \frac{dP_n(t)}{dt} = -(\lambda + s\mu) P_n(t) + \lambda P_{n-1}(t) + s\mu P_{n+1}(t) \tag{3.30}
   \]
 
   \item[ii) 客数が窓口数より少ない場合:] $0 < n < s$ の場合は$\mu_n = n\mu$ であることを考慮すれば，
@@ -156,155 +156,138 @@
     %%%-----
     \frac{dP_n(t)}{dt}
     &
-    = -(\lambda + n\mu)P_{n}(t) + \lambda P_{n-1}(t) + (n+1)\mu P_{n+1}(t) \tag{3・29}
+    = -(\lambda + n\mu)P_{n}(t) + \lambda P_{n-1}(t) + (n+1)\mu P_{n+1}(t) \tag{3.29}
   \end{align*}
 \end{description}
+となる．
 
 %%%--------------------
 \newpage
 \subsubsection*{c. 定常分布}
 %%%--------------------
 
-定常状態では $t$ に無関係であるから，(3.28)~(3.30)において，$\frac{dP_n(t)}{dt} = 0$ として
+(3.28)~(3.30)において，$t \rightarrow \infty$のとき，$P_{n-1}(t)\rightarrow P_{n-1}$，$P_n(t)\rightarrow P_n$，$P_{n+1}(t)\rightarrow P_{n+1}$，$\frac{dP_n(t)}{dt} = 0$と収束するとすると，
 % 
 \begin{align}
-(n+1)\mu P_{n+1} &= (\lambda + n\mu) P_n - \lambda P_{n-1} \quad (n < s) \tag{3・31} \\
-s\mu P_{n+1} &= (\lambda + s\mu) P_n - \lambda P_{n-1} \quad (n \geq s) \tag{3・32} \\
-\mu P_1 &= \lambda P_0 \tag{3・33}
+(n+1)\mu P_{n+1} &= (\lambda + n\mu) P_n - \lambda P_{n-1} \quad (n < s) \tag{3.31} \\
+s\mu P_{n+1} &= (\lambda + s\mu) P_n - \lambda P_{n-1} \quad (n \geq s) \tag{3.32} \\
+\mu P_1 &= \lambda P_0 \tag{3.33}
 \end{align}
-% 
-これを逐次解いて $P_n$ の表示式を求める．
-
 
 %%%--------------------
 \subsubsection*{d. 確率分布の導出}
 %%%--------------------
 
+\topic{$n \leq s$の場合}
+% \footnote{p.81の場合分けは「$n$の時$n+1$になる」と状態変化を含んでいるので$n<s$，(3.34)は，ある状態の時の確率分布なので，$n\leq s$と違いがある}
+
 式（3・33）より
 \[
-P_1 = \frac{\lambda}{\mu} P_0
+P_1 = \frac{\lambda}{\mu} P_0.
 \]
 
-である．式（3・31）で $n = 1$ とすれば
+式（3・31）で $n = 1$ とすれば，
 \[
 P_2 = \frac{-\lambda P_0 + (\lambda + \mu) P_1}{2\mu} 
 = \frac{1}{2} \left( \frac{\lambda}{\mu} \right)^2 P_0
 \]
 
-となる．同様にして
+よって，$n\leq s$における確率分布を得る
 \[
-P_n = \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n P_0 \quad (n \leq s) \tag{3・34}
+P_n = \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n P_0 \quad (n \leq s). \tag{3.34}
 \]
 
-を得る．一方，式（3・32）から
-\[
-s \mu P_{n+1} = (\lambda + s \mu) P_n - \lambda P_{n-1}
-\]
+%%%-----
+\topic{$n\geq s$の場合}
 
-である．ここで，式（3・34）から
-\[
-P_s = \frac{\lambda}{s \mu} P_{s-1}
-\]
+% 式（3・32）
+% \[
+% s \mu P_{n+1} = (\lambda + s \mu) P_n - \lambda P_{n-1} \tag{3.32再}.
+% \]
 
-であるから
-\[
-P_{s+1} = \frac{\lambda}{s \mu} P_s
-\]
+式(3・34)において，$n=s$，$n=s-1$とすると，それぞれ，
+\begin{align*}
+  & P_s = \frac{1}{s!} \left( \frac{\lambda}{\mu} \right)^s P_0, \quad
+  P_{s-1} = \frac{1}{(s-1)!} \left( \frac{\lambda}{\mu} \right)^{s-1} P_0\\[0.5ex]
+  & より，\\[0.5ex]
+  & P_s = \frac{\lambda}{s \mu} P_{s-1}.\\[0.5ex]
+  & よって，\\[0.5ex]
+  & P_{s+1} = \frac{\lambda}{s \mu} P_s.
+\end{align*}
 
-となる．同様にして
-\[
-P_{s+q} = \left( \frac{\lambda}{s \mu} \right)^q P_s
-\]
+同様に，
+\begin{align*}
+  P_{s+q} = \left( \frac{\lambda}{s \mu} \right)^q P_s.
+\end{align*}
 
-を得る．ここで $n = s + q$ とおくと
-
+ここで $n = s + q$ と置き，$n \geq s$における確率分布を得る
+% 
 \begin{align*}
 P_n 
 &= \left( \frac{\lambda}{\mu s} \right)^q P_s 
 = \frac{1}{s^{n-s}} \left( \frac{\lambda}{\mu} \right)^{n-s} \cdot \frac{1}{s!} \left( \frac{\lambda}{\mu} \right)^s P_0 \\
 &= \frac{1}{s^{n-s} \cdot s!} \left( \frac{\lambda}{\mu} \right)^n P_0 
-= \frac{\rho^n}{s^{n-s} \cdot s!} P_0 \tag{3・35}
+= \frac{\rho^n}{s^{n-s} \cdot s!} P_0. \tag{3.35}
 \end{align*}
-
-のようになる．ただし，$\rho = \lambda / \mu$ である．
-
+% 
+ただし，$\rho = \lambda / \mu$．
 
 %%%--------------------
-\subsubsection*{e. 初期分布の計算}
+\subsubsection*{e. 初期分布の計算：$P_0$}
 %%%--------------------
 
-\subsubsection*{e. 初期分布の計算}
-
-初期分布 $P_0$ を求める．確率の性質から
+確率の性質から
 \[
-\sum_{n=0}^{\infty} P_n = 1
+\sum_{n=0}^{\infty} P_n = 1.
 \]
-であるから
-
+よって，
 \[
 \sum_{n=0}^{\infty} P_n = \sum_{n=0}^{s-1} P_n + \sum_{n=s}^{\infty} P_n
 = \sum_{n=0}^{s-1} \frac{\rho^n}{n!} P_0 + \sum_{n=s}^{\infty} \frac{\rho^n}{s^{n-s} s!} P_0 = 1
 \]
-
-と書ける．したがって
+したがって，
 \[
-P_0 = \frac{1}{\left( \sum_{n=0}^{s-1} \frac{\rho^n}{n!} + \frac{1}{s!} \sum_{n=s}^{\infty} \frac{\rho^n}{s^{n-s}} \right)}
+P_0 = \frac{1}{\left( \sum_{n=0}^{s-1} \frac{\rho^n}{n!} + \frac{1}{s!} \sum_{n=s}^{\infty} \frac{\rho^n}{s^{n-s}} \right)}.
 \]
-
-となる．ここで
-
+ここで，
 \[
 \frac{1}{s!} \sum_{n=s}^{\infty} \frac{\rho^n}{s^{n-s}} 
 = \frac{1}{s!} \sum_{m=0}^{\infty} \rho^{s+m} \cdot \frac{1}{s^m}
 = \frac{\rho^s}{s!} \sum_{m=0}^{\infty} \left( \frac{\rho}{s} \right)^m
-= \frac{\rho^s}{s!} \cdot \frac{1}{1 - \rho/s} \quad \left( \text{ただし } \frac{\rho}{s} < 1 \right)
+= \frac{\rho^s}{s!} \cdot \frac{1}{1 - \rho/s} \quad \left( \text{ただし } \frac{\rho}{s} < 1 とする\right).
 \]
-
-であるから，$P_0$ は
-
+（$n-s=m$と変数変換）．よって，$P_0$ は
 \[
-P_0 = \frac{1}{\sum_{n=0}^{s-1} \frac{\rho^n}{n!} + \frac{\rho^s}{s!} \cdot \frac{s}{s - \rho}} \tag{3・36}
+P_0 = \frac{1}{\sum_{n=0}^{s-1} \frac{\rho^n}{n!} + \frac{\rho^s}{s!} \cdot \frac{s}{s - \rho}} \tag{3.36}
 \]
-
 のようになる．
 
 
 %%%--------------------
-\subsubsection*{f. 確率分布の表示}
+\subsubsection*{f. 確率分布の表示（まとめ）}
 %%%--------------------
 
-以上をまとめると，式（3・35）と式（3・36）とから
-
-\[
-P_n = \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n P_0 \quad (n \leq s) \tag{3・37}
-\]
-
-\[
-P_n = \frac{1}{s! \cdot s^{n - s}} \left( \frac{\lambda}{\mu} \right)^n P_0 \quad (n > s)
-\]
-
-\[
-P_0 = \frac{1}{
-\sum_{n=0}^{s-1} \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n
-+ \frac{1}{(s-1)!} \left( \frac{\lambda}{\mu} \right)^s \cdot \frac{\mu}{\mu s - \lambda}
-} \tag{3・38}
-\]
-
-である．これを用いて窓口が $s$ 個の場合の待ち行列系に対する種々の特性値が計算できる．
-
+\begin{align*}
+  P_n & = \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n P_0 & (n \leq s) \tag{3.34, 3.37}\\[0.5ex]
+  P_n & = \frac{1}{s! \cdot s^{n - s}} \left( \frac{\lambda}{\mu} \right)^n P_0 & (n > s) \tag{3.35}\\[0.5ex]
+  P_0 & = \frac{1}{
+  \sum_{n=0}^{s-1} \frac{1}{n!} \left( \frac{\lambda}{\mu} \right)^n
+  + \frac{1}{(s-1)!} \left( \frac{\lambda}{\mu} \right)^s \cdot \frac{\mu}{\mu s - \lambda}
+  } \tag{3.38}\\[0.5ex]
+\end{align*}
 
 %%%--------------------
 \subsubsection*{g. 待ち行列の長さの平均値}
 %%%--------------------
 
-待ち行列が発生するのは $n \geq s + 1$ のときであるから，次のように計算できる．
-
+待ち行列が発生するのは $n \geq s + 1$ のときであるから，
+% 
 \begin{align*}
-L_q &= \sum_{n = s+1}^{\infty} (n - s) P_n 
-= \sum_{n = s+1}^{\infty} \frac{(n - s)}{s! \cdot s^{n - s}} \rho^n P_0 \\
-&= \frac{P_0}{s!} \sum_{n = 1}^{\infty} \frac{n \rho^{n + s}}{s^n}
-= \frac{\rho^s}{s!} P_0 \sum_{n = 0}^{\infty} \frac{(n+1)}{s^n} \rho^n \\
-&= \frac{\rho^s}{s!} P_0 \cdot \frac{\rho / s}{1 - \rho / s} 
+L_q = \sum_{n = s+1}^{\infty} (n - s) P_n 
+% & = \sum_{n = s+1}^{\infty} \frac{(n - s)}{s! \cdot s^{n - s}} \rho^n P_0 \\
+% & = \frac{P_0}{s!} \sum_{n = 1}^{\infty} \frac{n \rho^{n + s}}{s^n}\\
+% & = \frac{\rho^s}{s!} P_0 \sum_{n = 0}^{\infty} \frac{(n+1)}{s^n} \rho^n \\
+% & = \frac{\rho^s}{s!} P_0 \cdot \frac{\rho / s}{1 - \rho / s} 
 = \frac{\rho^{s+1}}{(s - 1)! \cdot (s - \rho)^2} P_0 \tag{3・39}
 \end{align*}
 
@@ -343,32 +326,23 @@ $n \geq s$ のとき、窓口はすべてふさがっているから
 \]
 
 %%%--------------------
-\subsubsection*{l. 窓口数の効果}
+\subsubsection*{l. 窓口数の効果（図3.6参照）}
 %%%--------------------
 
-窓口の数が $s = 1, 2, 3$ の場合の，平均待行列長の比較を図3・6に示す．これからも複数窓口の効果が理解できる．
-
 %%%--------------------
-\subsubsection*{m. 窓口が無限個の場合}
+\subsubsection*{m. 窓口が無限個の場合（教科書参照）}
 %%%--------------------
 
-
-$s$ は無限に大きいから $n < s$ と考えて
-
-\[
-P_n = \frac{\rho^n}{n!} P_0
-\]
-
-である．ここで $s \to \infty$ とすると
-
-\[
-P_0 = \sum_{n=0}^{\infty} \frac{\rho^n}{n!} = e^{-\rho}
-\]
-
-となるから
-
-\[
-P_n = \frac{\rho^n}{n!} e^{-\rho}
-\]
-
-と表される．これはポアソン分布に他ならない．
+% $s$ は無限に大きいから $n < s$ と考えて
+% \[
+% P_n = \frac{\rho^n}{n!} P_0
+% \]
+% である．ここで $s \to \infty$ とすると
+% \[
+% P_0 = \sum_{n=0}^{\infty} \frac{\rho^n}{n!} = e^{-\rho}
+% \]
+% となるから
+% \[
+% P_n = \frac{\rho^n}{n!} e^{-\rho}
+% \]
+% と表される．これはポアソン分布に他ならない．
