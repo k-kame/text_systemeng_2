@@ -1,0 +1,397 @@
+%%%--------------------------------------------------
+\subsection{窓口が1個の待ち行列}
+%%%--------------------------------------------------
+
+%%%--------------------
+\subsubsection*{a. 1個の窓口によるサービス}
+%%%--------------------
+
+\begin{minipage}{270mm}
+    \begin{tabular}{cc}
+        \begin{minipage}{130mm}
+            \includegraphics*[width=100mm]{../figs/fig-3-3.png}\\
+            1個の窓口によるサービス（M/M/1）
+        \end{minipage}
+        &
+        \begin{minipage}{135mm}
+            \begin{itemize}
+                \item 系内：破線の内側
+                \item 待ち行列：サービスを待っている箇所
+                \item 到着率:$\lambda$, サービス率:$\mu$
+            \end{itemize}
+        \end{minipage}    
+    \end{tabular}   
+\end{minipage}
+\\
+
+\sep
+
+%%%--------------------
+\subsubsection*{b. 確率分布の微分方程式}
+%%%--------------------
+
+時刻$t+\Delta t$で系内の客数が$n$人である確率は，4つの背反事象の確率の和として表される
+
+\begin{align*}
+    P_n(t + \Delta t)
+    & = \text{(1) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ まで } n \text{ 人存在し，} \Delta t \text{ 間に 1 人も到着せず，} \\
+    \Delta t \text{ 間に 1 人もサービスを終えない}
+    \end{array}
+    \right\} \\
+    & + \text{(2) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } (n-1) \text{ 人存在し，} \Delta t \text{ 間に 1 人の客が到着し，} \\
+    \Delta t \text{ 間に 1 人もサービスを終えない}
+    \end{array}
+    \right\} \\
+    & + \text{(3) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } (n+1) \text{ 人存在し，} \Delta t \text{ 間に 1 人も到着せず，} \\
+    \Delta t \text{ 間に 1 人がサービスを終えて出てゆく}
+    \end{array}
+    \right\} \\
+    & + \text{(4) Prob} \left\{
+    \begin{array}{l}
+    \text{時刻 } t \text{ で } n \text{ 人存在し，} \Delta t \text{ 間に 1 人の客が到着し，} \\
+    \Delta t \text{ 間に 1 人がサービスを終えて出てゆく}
+    \end{array}
+    \right\}
+\end{align*}
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics*[width=90mm]{../figs/fig-3-4.png}
+    % \caption{状態図}
+\end{figure*}
+
+\topic{各事象のモデリング}
+
+前提：
+\begin{align*}
+    \lambda \Delta t & : \Delta t \text{ 内に客1人が到着する確率}\\
+    \mu \Delta t & : \Delta t \text{ 内に客1人がサービスを終える確率}
+\end{align*}
+
+第一項：
+\[
+    \text{(1) Prob} \left\{
+        \begin{array}{l}
+            \text{時刻 } t \text{ まで } n \text{ 人存在し，} \Delta t \text{ 間に 1 人も到着せず，} \\
+            \Delta t \text{ 間に 1 人もサービスを終えない}
+        \end{array}
+    \right\} \\
+\]
+
+\begin{align*}
+    P_n(t)(1 - \lambda \Delta t)(1 - \mu \Delta t)
+\end{align*}
+
+他も同様にモデル化して，以下の式を得る．
+\begin{align*}
+    P_n(t + \Delta t)
+    & = P_n(t)(1 - \lambda \Delta t)(1 - \mu \Delta t) \\
+    & \quad + P_{n-1}(t) \lambda \Delta t (1 - \mu \Delta t) \\
+    & \quad + P_{n+1}(t)(1 - \lambda \Delta t) \mu \Delta t \\
+    & \quad + P_n(t) \lambda \Delta t \mu \Delta t \\
+    %-----
+    & = P_n(t)(1 - \lambda \Delta t - \mu \Delta t)
+    + P_{n-1}(t) \lambda \Delta t
+    + P_{n+1}(t) \mu \Delta t + o(\Delta t)
+\end{align*}
+（$(\Delta t)^2$の項は誤差として近似）
+
+\[
+\rightarrow
+\frac{P_n(t + \Delta t) - P_n(t)}{\Delta t}
+= \lambda P_{n-1}(t) + \mu P_{n+1}(t) - (\lambda + \mu) P_n(t) + \frac{o(\Delta t)}{\Delta t}
+\]
+
+$\Delta t \to 0$として、
+
+\begin{equation}
+\frac{dP_n(t)}{dt}
+= \lambda P_{n-1}(t) + \mu P_{n+1}(t) - (\lambda + \mu) P_n(t)
+\tag{3.11}
+\end{equation}
+
+\topic{$n=0$ の場合}
+
+\begin{align*}
+    P_0(t + \Delta t) 
+& = \text{(1) Prob} \left\{
+\begin{array}{l}
+\text{時刻 } t \text{ で } n = 0 \text{ 人存在し，} \Delta t \text{ 内に 1 人も到着せず，} \\
+\cancel{\Delta t 間に 1 人もサービスを終えない}
+\end{array}
+\right\} \\
+%-----
+& + \text{(4) Prob} \left\{
+\begin{array}{l}
+\text{時刻 } t \text{ で } n = 1 \text{ 人存在し，} \Delta t \text{ 内に 1 人も到着せず，} \\
+\Delta t \text{ 内に 1 人がサービスを終えて出てゆく}
+\end{array}
+\right\} \\
+%-----
+& = P_0(t)(1 - \lambda \Delta t) + P_1(t)(1 - \lambda \Delta t) \mu \Delta t
+\end{align*}
+
+より微分方程式を得る．
+
+\begin{equation}
+\frac{dP_0(t)}{dt} = -\lambda P_0(t) + \mu P_1(t)
+\tag{3.12}
+\end{equation}
+
+式（3.11）と式（3.12）を状態方程式ともいう。
+
+\sep
+
+%%%--------------------
+\subsubsection*{c. 定常分布}
+%%%--------------------
+
+定常状態（$t\rightarrow \infty$）としたとき，$P_n(t)$が収束するとすると（$dP_n(t)/dt\rightarrow 0$），(3.11), (3.12)は,
+\begin{align*}
+    & \lambda P_{n-1} + \mu P_{n+1} = (\lambda + \mu) P_n \tag{3.13}\\
+    & \lambda P_0 = \mu P_1 \tag{3.14}
+\end{align*}
+両式より，
+\begin{align*}
+    P_n = \left(\frac{\lambda}{\mu}\right)^n P_0 = \rho^n P_0 \tag{3.15}
+\end{align*}
+ここで，
+\begin{align*}
+    \rho = \frac{1}{\lambda}\times\frac{1}{\mu} = 平均到着率 \times 平均サービス時間 =: 利用率
+\end{align*}
+（サービスにかかる時間と客が来る時間の比）
+
+\fbox{
+    \begin{minipage}{250mm}
+    以下，定常状態の状態方程式（(3.13)，(3.14), (3.15)）を使い，\\定常状態における待ち行列の性質を考える．
+
+    \begin{itemize}
+        \item d. 初期分布(3.17)
+        \item e. 平衡条件（定常状態が存在するための条件）
+        \item f. 待たされる確率(3.18)
+        \item g. 確率分布$P_n$(3.19)　→　h. 系内の客数の平均値$L$(3.20)(3.21)
+        \item i. 待ち行列の長さの平均値$L_q$(3.22)(3.23)
+        \item j. 系内にいる時間の平均値$W$(3.24)
+        \item k. 待ち時間の平均値$W_q$(3.25)
+        \item l. 平均値の法則(3.26)(3.27)
+    \end{itemize}
+    \end{minipage}
+}
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{d. 初期分布の計算}
+%%%--------------------
+
+確率の性質から
+\[\Sigma_{n=0}^\infty P_n = 1\]
+状態方程式(3.15)を代入して，
+\[\Sigma_{n=0}^\infty \rho^n P_0 = \frac{1}{1-\rho} P_0 = 1. \quad（\Sigma_{n=0}^\infty \rho^n = \frac{1}{1-\rho}\, if \,\rho<1）\]
+よって，
+\[
+P_0=1-\rho　\tag{3.17}
+\]
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{e. 平衡条件}
+%%%--------------------
+
+定常分布の式(3.15)は，
+\begin{align*}
+    P_n = \left(\frac{\lambda}{\mu}\right)^n P_0 = \rho^n P_0 \tag{3.15再}
+\end{align*}
+
+これより，
+\begin{align*}
+    \rho < 1 ：& 定常状態が存在（平衡条件，または安定条件）\\
+             & 到着とサービスのランダム性により、行列の長さは変化する\\
+    \rho > 1 ：& 待ち行列はどんどん長くなってゆく（サービス必要量＞処理能力）
+\end{align*}
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{f. 待たされる確率}
+%%%--------------------
+
+\begin{align*}
+    P_0 ：& 客数が0の確率 \\
+    1-P_0 = \rho：& 客がいる確率（(3.17) 初期分布より）
+\end{align*}
+
+\sep
+
+%%%--------------------
+% \newpage
+\subsubsection*{g. 確率分布$P_n$の表示}
+%%%--------------------
+
+系内の客が$n$人である確率は，定常分布(3.15)と客がいる確率(3.17)より，
+
+\begin{align*}
+    P_n = \rho^n P_0 = \rho^n (1-\rho) = \left(\frac{\lambda}{\mu}\right)^n \left(1-\frac{\lambda}{\mu}\right) \tag{3.19}
+\end{align*}
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{h. 系内の客数の平均値$L$}
+%%%--------------------
+
+平均の定義と確率分布$P_n$(3.19)より
+\begin{align*}
+    L = E\{ n \} = \Sigma_{n=0}^\infty n P_n = P_0 \Sigma_{n=0}^\infty n \rho^n = P_0 \rho \Sigma_{n=0}^\infty n \rho^{n-1}\tag{3.20}
+\end{align*}
+
+$  
+\frac{d}{d\rho} \left( \Sigma_{n=0}^\infty \rho^n \right)  = \Sigma_{n=1}^\infty n\rho^{n-1}
+$
+より，
+\begin{align*}
+    L 
+    & = P_0 \rho \cdot \frac{d}{d\rho} \left( \sum \rho^n \right)
+    = P_0 \rho \cdot \frac{d}{d\rho} \left( \frac{1}{1 - \rho} \right) \\
+    & = \frac{\rho}{(1 - \rho)^2} P_0
+    = \frac{\rho}{1 - \rho}
+    = \frac{\lambda}{\mu - \lambda} \tag{3.21}
+\end{align*}
+
+\sep
+
+%%%--------------------
+% \newpage
+\subsubsection*{i. 待ち行列の長さの平均値$L_q$}
+%%%--------------------
+
+系内の客数の平均値(3.20)よりサービス中の客数を差し引いて，
+\begin{align*}
+L_q 
+& = \sum_{n=1}^{\infty} (n-1) P_n
+= \sum_{n=1}^{\infty} n P_n - \sum_{n=1}^{\infty} P_n
+= L - (1 - P_0) = L - \rho \\
+& = \frac{\rho^2}{1 - \rho}
+= \frac{\lambda^2}{\mu(\mu - \lambda)} \tag{3・22}
+\end{align*}
+
+また，$L_q$ と $L$ の関係は，
+\[
+L_q = L - \rho = L - \frac{\lambda}{\mu} \tag{3・23}
+\]
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{j. 系内にいる時間の平均値$W$}
+%%%--------------------
+
+\begin{itemize}
+    \item 客の平均到着時間間隔は $1/\lambda$ 
+    \item 定常状態では、系から出てゆく客の平均時間間隔も $1/\lambda$   
+    \item 系内にいる平均客数は $L$ 
+    \item 並んでから出ていくのに要する時間 $L \times \frac{1}{\lambda}$
+\end{itemize}
+
+すなわち
+\[
+W = \frac{1}{\lambda} L
+= \frac{1}{\lambda} \cdot \frac{\lambda}{\mu - \lambda}
+= \frac{1}{\mu - \lambda} \tag{3・24}
+\]
+
+\sep
+
+%%%--------------------
+% \newpage
+\subsubsection*{k. 待ち時間の平均値$W_q$}
+%%%--------------------
+
+系内にいる時間の平均値$W$(3.24)から客1人に対するサービス時間の平均値$1/\mu$を差し引いて，
+\[
+W_q = W - \frac{1}{\mu}
+= \frac{1}{\mu - \lambda} - \frac{1}{\mu}
+= \frac{\lambda}{\mu(\mu - \lambda)} \tag{3・25}
+\]
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{l. 平均の法則}
+%%%--------------------
+
+i, j, k より，以下の関係を得る．
+\begin{align*}    
+\begin{cases}
+L = L_q + \rho & 系内客数の平均値\\
+W = W_q + \frac{1}{\mu} & 系内にいる時間の平均値S\\
+\end{cases}\tag{3.26}\\
+\begin{cases}
+L_q = \lambda W_q \\
+L   = \lambda W
+\end{cases}\tag{3.27 リトルの公式}
+\end{align*}
+
+\begin{itemize}
+    \item $\rho(=\frac{\lambda}{\mu})$ が 1 に近づくと混雑する（わかる？ (3.21)からならわかる）
+    \item 混雑を避けるためには到着率 $\lambda$ を小さくするか、サービス率 $\mu$ を大きくする
+\end{itemize}
+
+\sep
+
+%%%--------------------
+\newpage
+\subsubsection*{m. 数値例}
+%%%--------------------
+
+\topic{問題の整理}
+\begin{itemize}
+    \item $\lambda$：客の到着は、1時間に平均5人のポアソン分布
+    \item $\mu$：窓口のサービス時間は平均10分の指数分布（※）
+\end{itemize}
+（※）p.74 hより，事象の発生がポアソン分布に従う時，時間間隔は指数分布に従う
+
+問題より，
+\begin{align*}    
+    \frac{1}{\mu} & = 10 \ [\text{分}] = \frac{1}{6} \ [\text{時間}] \rightarrow \mu = 6 \ [\text{人/時間}] \\[0.5ex]
+    \lambda & = 5 \ [\text{人/時間}]\\[0.5ex]
+    \rho & = \lambda / \mu = 5/6
+\end{align*}
+
+---
+
+このとき各値は以下のようになる
+\begin{enumerate}
+    \item 窓口が空いている確率は、式（3・17）から
+    \[
+    P_0 = 1 - \rho = 1 - \frac{5}{6} = \frac{1}{6}
+    \]
+    \item 系内にいる客数の平均値は、式（3・21）から
+    \[
+    L = \frac{\rho}{1 - \rho} = \frac{5}{1/6} = 5 \ [\text{人}]
+    \]
+    \item 行列の長さの平均値は、式（3・22）から
+    \[
+    L_q = L - \rho = 5 - \frac{5}{6} = \frac{25}{6} \ [\text{人}]
+    \]
+    \item 系内にいる時間の平均値は、式（3・24）から
+    \[
+    W = \frac{1}{\mu - \lambda} = \frac{1}{6 - 5} = 1 \ [\text{時間}]
+    \]
+    \item 待ち時間の平均値は、式（3・25）から
+    \[
+    W_q = W - \frac{1}{\mu} = 1 - \frac{1}{6} = \frac{5}{6} \ [\text{時間}]
+    \]
+\end{enumerate}

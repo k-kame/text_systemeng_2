@@ -1,0 +1,57 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 23.05.1 ] */
+/* [wxMaxima: input   start ] */
+p(n):=((λ*t)^n/(n!)*exp(-λ*t));
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+numer:true;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+λ:2; t:1; N:10;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+pointlist: makelist([n, p(n)], n, 1, N);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+plot2d([discrete, pointlist],
+    [x, 1, N],
+    [style, [points, 1.5]],
+    [color, blue],
+    [xlabel, "n"],
+    [ylabel, "p(n)"]
+);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(τ):=λ*exp(-λ*τ);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+pointlist: makelist([τ, f(τ)], τ, 1, N);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+plot2d([discrete, pointlist],
+    [x, 1, N],
+    [style, [points, 1.5]],
+    [color, blue],
+    [xlabel, "τ"],
+    [ylabel, "f(n)"]
+);
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 23.05.1"$
