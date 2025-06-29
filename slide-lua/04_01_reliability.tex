@@ -1,0 +1,236 @@
+%%%--------------------------------------------------
+\subsection{システムの信頼性}
+%%%--------------------------------------------------
+a から e までは言葉の定義（テキストを参照）
+%%%--------------------
+% \subsubsection*{a. 信頼性／b. 商品に要求される条件／c. 信頼度／d. 故障／e. 故障の分類}
+%%%--------------------
+% \begin{itemize}
+%   \item システムや製品が，ある使用条件のもとで，所定の時間，満足に動作する\underline{時間的}安定性
+% \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{b. 商品に要求される条件}
+% %%%--------------------
+% % \begin{itemize}
+% %   \item 〇安全である
+% %   \item 〇手入れが不要
+% %   \item 性能が優れている
+% %   \item 〇信頼性が高い（故障しない）
+% %   \item 価格が安い
+% % \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{c. 信頼度}
+% %%%--------------------
+% % \begin{itemize}
+% %   \item 信頼性を定量的に把握するための尺度
+% %   \item システムまたは装置が，既定の条件の下で，既定の期間中，規定通りの機能を推敲する確率
+% % \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{d. 故障}
+% %%%--------------------
+% % \begin{itemize}
+% %   \item 
+% % \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{e. 故障の分類}
+% %%%--------------------
+% % \begin{itemize}
+% %   \item 
+% % \end{itemize}
+
+%%%--------------------
+\subsubsection*{f. 信頼性の尺度}
+%%%--------------------
+\begin{itemize}
+  \item （１）信頼度関数：$t$における残存確率
+    \begin{align*}
+      R(t) = \frac{N(t)}{N_0} \quad N_0:総数，N(t):時刻tの残存数 \tag{4.1}
+    \end{align*}
+  \item （２）故障分布関数：$t$までに故障している割合
+    \begin{align*}
+      F(t) = \frac{N_0 - N(t)}{N_0} = \frac{N(t)}{N_0} = 1 - R(t) \tag{4.2}
+    \end{align*}
+  \item （３）故障密度関数：単位時間当たりの故障率
+    \begin{align*}
+      f(t) &= \frac{dF(t)}{dt} = -\frac{dR(t)}{dt} \tag{4.4}\\
+      F(t) &= \int_0^t f(\tau) d\tau\\
+      R(t) &= \int_t^\infty f(\tau) d\tau
+    \end{align*}
+  \item （４）故障率：$t$まで動作し，つぎの単位時間内に故障する確率
+    \begin{align*}
+      \lambda(t)R(t) &= f(t)
+      % \leftrightarrow \lambda(t) = \frac{f(t)}{R(t)}
+    \end{align*}
+\end{itemize}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-1.png}
+\end{figure*}
+
+%%%--------------------
+\newpage
+\subsubsection*{g. 故障率曲線／h. 初期故障期／i. 偶発故障期／j. 摩耗故障期}
+%%%--------------------
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-2.png}
+\end{figure*}
+
+% %%%--------------------
+% \subsubsection*{h. 初期故障期}
+% %%%--------------------
+% \begin{itemize}
+%   \item 
+% \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{i. 偶発故障期}
+% %%%--------------------
+% \begin{itemize}
+%   \item 
+% \end{itemize}
+
+% %%%--------------------
+% \subsubsection*{j. 摩耗故障期}
+% %%%--------------------
+% \begin{itemize}
+%   \item 
+% \end{itemize}
+
+%%%--------------------
+\subsubsection*{k. ワイブル分布}
+%%%--------------------
+
+故障率の変化を簡単な関数で記述するために，故障率を以下のように定義．
+\begin{align*}
+  \lambda(t) &= \frac{m}{a}t^{m-1} \quad m:形状母数，\eta=a^{1/m}:尺度母数
+\end{align*}
+\begin{align*}
+  0 < m < 1 & \quad \text{初期故障期}\\
+  m = 1 & \quad \text{偶発故障期}\\
+  m > 1 & \quad \text{摩耗故障期}
+\end{align*}
+
+このとき，
+\begin{align*}
+  % R(t) &= e^{-(t/a)^m} \tag{4.5}\\
+  F(t) &= 1 - e^{-(t^m/a)}\\
+  f(t) &= \frac{m}{a}t^{m-1}e^{-(t^m/a)} \tag{4.9}
+\end{align*}
+
+%%%--------------------
+\subsubsection*{l. 平均故障間隔（ＭＴＢＦ）}
+%%%--------------------
+
+故障間の動作時間の平均値（あるいはMTTF）
+\begin{align*}
+  MTBF &= \int_0^\infty t f(t) dt \tag{4.10}\\
+       &= \frac{1}{\lambda} \quad if \, \lambda = \text{定数} \tag{4.12}
+\end{align*}
+
+%%%--------------------
+\subsubsection*{m. ＭＴＢＦの意味}
+%%%--------------------
+\begin{itemize}
+  \item 「MTBFが$10^5$km」とは，$R(T)=0.368$，すなわち$F(T)=1-0.368=0.632$より，$10^5$km走行時点で故障する確率が約63\%であることを意味する．
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{n. ワイブル分布のＭＴＢＦ}
+%%%--------------------
+テキストを参照
+
+%%%--------------------
+\newpage
+\subsubsection*{o. \underline{信頼性}の計算}
+%%%--------------------
+ここから，信頼度（確率）　→　信頼性（確率だが100\%を超える）の話
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-5.png}
+  \includegraphics[width=50mm]{../figs/fig-4-7.png}
+\end{figure*}
+
+\begin{itemize}
+  \item （１）直列結合，（２）直列システム\\
+        直列結合の信頼度は，部分システムの信頼度の積．
+          \begin{align*}
+            R_0 = R_1R_2\cdots R_n \tag{4.16}
+          \end{align*}
+          時間の関数として表現すると，
+          \begin{align*}
+            R_0(t) &= \Pi_{i=1}^n R_i(t) = \exp\left( -\Sigma_{i=1}^n \lambda_i t \right) \tag{4.17}
+          \end{align*}
+          (4.11)より，MTBFは，
+          \begin{align*}
+            MTBF_0 &= \frac{1}{\lambda_1 + \lambda_2 + \cdots + \lambda_n} \tag{4.18}
+          \end{align*}
+
+  \item （３）並列結合，（４）並列システム
+         1から全部分システムが故障する確率を引いて，
+         \begin{align*}
+          R_0 &= 1 - \Pi_{i=1}^n (1 - R_i) \tag{4.22} 
+         \end{align*}
+          時間の関数として表現すると，
+         \begin{align*}
+          R_0(t) &= 1 - \Pi_{i=1}^n (1 - e^{\lambda_i t}) \tag{4.23} 
+         \end{align*}
+
+  \item （５）ＭＴＢＦの計算（省略）
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{p. 並列冗長}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{q. 待機冗長}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{r. 待機冗長システムの信頼度}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{s. 多数決冗長方式}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{t. 多数決冗長システムの信頼度}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{u. 冗長システムの留意事項}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
+
+%%%--------------------
+\subsubsection*{v. 共通故障原因解析}
+%%%--------------------
+\begin{itemize}
+  \item 
+\end{itemize}
