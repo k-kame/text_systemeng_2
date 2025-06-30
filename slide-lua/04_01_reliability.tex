@@ -60,7 +60,7 @@ a から e までは言葉の定義（テキストを参照）
       F(t) &= \int_0^t f(\tau) d\tau\\
       R(t) &= \int_t^\infty f(\tau) d\tau
     \end{align*}
-  \item （４）故障率：$t$まで動作し，つぎの単位時間内に故障する確率
+  \item （４）故障率$\lambda(t)$：$t$まで動作し，つぎの単位時間内に故障する確率
     \begin{align*}
       \lambda(t)R(t) &= f(t)
       % \leftrightarrow \lambda(t) = \frac{f(t)}{R(t)}
@@ -112,9 +112,9 @@ a から e までは言葉の定義（テキストを参照）
   \lambda(t) &= \frac{m}{a}t^{m-1} \quad m:形状母数，\eta=a^{1/m}:尺度母数
 \end{align*}
 \begin{align*}
-  0 < m < 1 & \quad \text{初期故障期}\\
-  m = 1 & \quad \text{偶発故障期}\\
-  m > 1 & \quad \text{摩耗故障期}
+  0 < m < 1 & \quad \text{初期故障期（減少形）}\\
+  m = 1 & \quad \text{偶発故障期（一定形）}\\
+  m > 1 & \quad \text{摩耗故障期（増加形）}
 \end{align*}
 
 このとき，
@@ -125,6 +125,7 @@ a から e までは言葉の定義（テキストを参照）
 \end{align*}
 
 %%%--------------------
+\newpage
 \subsubsection*{l. 平均故障間隔（ＭＴＢＦ）}
 %%%--------------------
 
@@ -150,7 +151,7 @@ a から e までは言葉の定義（テキストを参照）
 \newpage
 \subsubsection*{o. \underline{信頼性}の計算}
 %%%--------------------
-ここから，信頼度（確率）　→　信頼性（確率だが100\%を超える）の話
+ここから，信頼度　→　信頼性の話
 
 \begin{figure*}[h]
   \centering
@@ -164,23 +165,24 @@ a から e までは言葉の定義（テキストを参照）
           \begin{align*}
             R_0 = R_1R_2\cdots R_n \tag{4.16}
           \end{align*}
-          時間の関数として表現すると，
+          時間の関数として表現すると（$R_i(t)=\exp\{ -\lambda_i t \}$），
           \begin{align*}
             R_0(t) &= \Pi_{i=1}^n R_i(t) = \exp\left( -\Sigma_{i=1}^n \lambda_i t \right) \tag{4.17}
           \end{align*}
           (4.11)より，MTBFは，
           \begin{align*}
-            MTBF_0 &= \frac{1}{\lambda_1 + \lambda_2 + \cdots + \lambda_n} \tag{4.18}
+            MTBF &= \int_0^\infty R_0(t)dt = \frac{1}{\lambda_1 + \lambda_2 + \cdots + \lambda_n} \tag{4.18}
           \end{align*}
 
-  \item （３）並列結合，（４）並列システム
+  \item （３）並列結合，（４）並列システム\\
          1から全部分システムが故障する確率を引いて，
          \begin{align*}
           R_0 &= 1 - \Pi_{i=1}^n (1 - R_i) \tag{4.22} 
          \end{align*}
-          時間の関数として表現すると，
+          時間の関数として表現すると（$R_i(t)=\exp\{ -\lambda_i t \}$），
          \begin{align*}
-          R_0(t) &= 1 - \Pi_{i=1}^n (1 - e^{\lambda_i t}) \tag{4.23} 
+          R_0(t) &= 1 - \Pi_{i=1}^n (1 - e^{-\lambda_i t}) \tag{4.23}\\
+          MTBF &= \int_0^\infty R_0(t)dt = \frac{1}{\lambda}\left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} \right) \tag{4.24} 
          \end{align*}
 
   \item （５）ＭＴＢＦの計算（省略）
@@ -189,48 +191,101 @@ a から e までは言葉の定義（テキストを参照）
 %%%--------------------
 \subsubsection*{p. 並列冗長}
 %%%--------------------
+
+並列化による信頼度の向上
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-8.png}
+\end{figure*}
+
 \begin{itemize}
-  \item 
+  \item 単一システム：$R_0=R$
+  \item 二重冗長：$R_0=2R-R^2$
+  \item 三重冗長：$R_0=3R-3R^2+R^3$
+  \item $n$重冗長：$R_0=\Sigma_{k=1}^n \, {}_nC_k R_k (1-R)^{n-k}$
 \end{itemize}
 
 %%%--------------------
 \subsubsection*{q. 待機冗長}
 %%%--------------------
+
 \begin{itemize}
-  \item 
+  \item 一個の部分システムをオンラインで動作し，これが故障したとき，それを検知し，予備の部分システムに切り替えるようにする
 \end{itemize}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-9.png}
+\end{figure*}
 
 %%%--------------------
 \subsubsection*{r. 待機冗長システムの信頼度}
 %%%--------------------
+
+$R_0(t)$ = ($t$までAが故障しない確率)+(Aが故障してBに切り替わり，tまでBが故障しない確率)
+
 \begin{itemize}
-  \item 
+  \item 第一項：
+    \begin{align*}
+      [0,\,t]でAが故障しない確率 & \quad R_A(t) = e^{-\lambda_A t} \quad ((4.8)より)
+    \end{align*}
+  \item 第二項：
+    \begin{align*}
+      \tau\in [0,\,t]でAが故障する確率 & \quad F_A(\tau) = 1-e^{-\lambda_1 \tau} \\
+      [\tau,\, t] でBが故障しない確率 & \quad R_B(t-\tau) = e^{-\lambda_2 (t-\tau)} 
+    \end{align*}
+    (4.8)より，$F(t)=1-R(t)$．さらに，確率密度は$f(t)=dF(t)/dt$より，
+    \begin{align*}
+      f_A(t) &= \lambda_1 e^{-\lambda_1 t}
+    \end{align*}
+    スイッチの信頼性を$R_s$とすると，
+    \begin{align*}
+      第二項 &= R_s\int_0^t R_b(t-\tau)f_A(\tau) d\tau
+    \end{align*}
 \end{itemize}
+
 
 %%%--------------------
 \subsubsection*{s. 多数決冗長方式}
 %%%--------------------
+
 \begin{itemize}
-  \item 
+  \item 並列化された部分システムのうち，幾つかが正常であればよいとする方式\\（例：2/3多数冗長システム）
 \end{itemize}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=100mm]{../figs/fig-4-10.png}
+\end{figure*}
 
 %%%--------------------
 \subsubsection*{t. 多数決冗長システムの信頼度}
 %%%--------------------
-\begin{itemize}
-  \item 
-\end{itemize}
+
+\begin{align*}
+  & 2/3多数冗長システムの信頼度\\ 
+  &= 3つとも無故障である確率 + 2つが無故障で1つが故障している確率（3通り）\\
+  &= R^3 + 3\times R^2(1-R)  
+\end{align*}
+
+MTBFは，故障率をいずれも$\lambda$とすると，(4.12)より，
+\begin{align*}
+  MTBF &= \frac{5}{6\lambda}
+\end{align*}
+
+一般の$k/n$多数決冗長システムの$R_0$とMTBFは，テキストを参照．
 
 %%%--------------------
 \subsubsection*{u. 冗長システムの留意事項}
 %%%--------------------
 \begin{itemize}
-  \item 
+  \item 構造が複雑になり，信頼性が低下する可能性がある
+  \item 共通の原因による故障に対して効果がないことがある
+  \item コスト増となる可能性がある
 \end{itemize}
 
 %%%--------------------
 \subsubsection*{v. 共通故障原因解析}
 %%%--------------------
-\begin{itemize}
-  \item 
-\end{itemize}
+テキストを参照
