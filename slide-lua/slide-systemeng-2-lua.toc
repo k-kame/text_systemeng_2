@@ -20,5 +20,5 @@
 \contentsline {subsection}{\numberline {3.5}課題：待ち行列}{86}{subsection.3.5}%
 \contentsline {section}{\numberline {4}システムの信頼性・保全性・安全性}{87}{section.4}%
 \contentsline {subsection}{\numberline {4.1}システムの信頼性}{87}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}システムの保全性}{98}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}システムの安全性}{104}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.2}システムの保全性}{101}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}システムの安全性}{108}{subsection.4.3}%
