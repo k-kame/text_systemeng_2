@@ -52,7 +52,7 @@
 % \onlinefalse
 %%% 問題解答表示／非表示の切り替え
 \newif\ifshowsolve
-% \showsolvetrue
+\showsolvetrue
 
 %%%==================================================
 %%%==================================================
@@ -70,13 +70,13 @@
 \tableofcontents
 %%%==================================================
 
-% ［W1］
-\newpage
-\input{00_note}
+% % ［W1］
+% \newpage
+% \input{00_note}
 
-% 第１章 システム工学の基本概念 （２６ページ）
-\newpage
-\input{01_concept}
+% % 第１章 システム工学の基本概念 （２６ページ）
+% \newpage
+% \input{01_concept}
 
 % 第２章 システムの最適化法 （４５ページ）
 % \section{システム工学の最適化法}
@@ -88,10 +88,10 @@
 \newpage
 \input{03_queuetheory.tex}
 
-% 第４章 システムの信頼性・保全性・安全性 （３０ページ）
-% \section{システムの信頼性・保全性・安全性}
-\newpage
-\input{04_reliability.tex}
+% % 第４章 システムの信頼性・保全性・安全性 （３０ページ）
+% % \section{システムの信頼性・保全性・安全性}
+% \newpage
+% \input{04_reliability.tex}
 
 % % 第５章 動的モデル解析 （３５ページ）
 % \section{動的モデル解析}
@@ -134,15 +134,18 @@
 %%%--------------------
 % table-minipage format
 %%%--------------------
-\begin{minipage}{270mm}
+\begin{minipage}{\textwidth}
     \begin{tabular}{cl}
-        \begin{minipage}{135mm}
+        \begin{minipage}{0.5\textwidth}
             \begin{itemize}
                 \item left
             \end{itemize}
         \end{minipage}    
         &
-        \begin{minipage}{135mm}
+        \begin{minipage}{0.5\textwidth}
+            \begin{itemize}
+                \item center
+            \end{itemize}
         \begin{itemize}
             \item right
         \end{itemize}
