@@ -16,7 +16,37 @@
             \item 平均待ち時間を求めなさい．
         \end{enumerate}
         %%% -----
-    \end{enumerate}
+\end{enumerate}
+
+%%% >>>>> [解答] >>>>>
+\ifshowsolve 　\\\vspace*{1ex} \framebox[\textwidth]{\begin{minipage}{\textwidth}
+%%%
+[解答]　
+\begin{enumerate}
+    \item 題意より，到着時間間隔の平均値は$\frac{1}{\lambda}=5$より，平均到着率は$\lambda=\frac{1}{5}[人／分]$．
+    
+    平均サービス時間は$\frac{1}{\mu}=20$より，サービス率$\mu=\frac{1}{20} [人／分]$．
+
+    よって，利用率は，$\rho = \frac{\lambda}{\mu} = \frac{1/5}{1/20}=4$．
+
+    よって，席数4席以上であれば，定常状態となる．
+    \item　
+        \begin{enumerate}
+            \item 題意より，サービス率は$\mu=\frac{1}{4} [人／分]$．
+            
+            よって，利用率は，$\rho = \frac{\lambda}{\mu} = \frac{1/5}{1/4}=\frac{4}{5}=0.8<1$．これより，系は定常分布となる．
+            
+            よって，客数が0である確率$P_0$は，$P_0=1-\rho=0.2$．
+            \item $L=\frac{\lambda}{\mu-\lambda}=\frac{1/5}{1/4-1/5}=\frac{1/5}{1/20}=4$．
+            \item $L_q=L-\rho=4-0.8=3.2$．
+            \item $W=\frac{L}{\lambda}=\frac{4}{1/5}=20$．
+            \item $W_q=W-\frac{1}{\mu}=20-\frac{1}{1/4}=16$．
+        \end{enumerate}
+\end{enumerate}
+      
+%%%
+\end{minipage}} \fi % \vspace*{1ex} \fi
+%%% <<<<< [解答] <<<<<
 
 % %%%--------------------
 % \subsubsection{窓口一個の特性値（１）}
