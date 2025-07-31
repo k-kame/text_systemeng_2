@@ -166,41 +166,73 @@ a から f までは言葉の定義（テキストを参照）
 %%%--------------------
 \topic{１．用語の定義}
 
+%%% ----- [設問] -----
 \begin{enumerate}
-      %%% ----- [設問] -----
-      \item 保全とはどのような概念化．説明しなさい．
-      \item 事後保全と予防保全の違いを説明しなさい．
-      \item 予防保全は定期保全，経時保全，状態監視保全に分けることができる．違いが分かるように説明しなさい．
-      \item 保全度とはどのような概念か．説明しなさい．
-      %%% >>>>> [解答] >>>>>
-      \ifshowsolve 　\\\vspace*{1ex} \framebox[\textwidth]{\begin{minipage}{\textwidth}
-      %%%
-      [解答]
-
-      %%%
-      \end{minipage}} \fi % \vspace*{1ex} \fi
-      %%% <<<<< [解答] <<<<<
+  \item 保全とはどのような概念化．説明しなさい．
+  \item 事後保全と予防保全の違いを説明しなさい．
+  \item 予防保全は定期保全，経時保全，状態監視保全に分けることができる．違いが分かるように説明しなさい．
+  \item 保全度とはどのような概念か．説明しなさい．
 \end{enumerate}
+
+%%% >>>>> [解答] >>>>>
+\ifshowsolve 　\\\vspace*{1ex} \framebox[\textwidth]{\begin{minipage}{\textwidth}
+%%%
+[解答](AIの解答．未確認)
+\begin{enumerate}
+  \item 保全とは，システムや装置に故障が発生した場合、既定の条件の下で。既定の時間内に、既定の修理を完了する確率。
+  \item 事後保全は，故障が発生した後に行う保全．予防保全は，故障が発生する前に行う保全．
+  \item 予防保全は，定期的に行う定期保全，経時的に行う経時保全，状態を監視して行う状態監視保全に分けられる．
+  \item 保全度は，システムや装置に故障が発生した場合、既定の条件の下で。既定の時間内に、既定の修理を完了する確率である．
+\end{enumerate}
+%%%
+\end{minipage}} \fi % \vspace*{1ex} \fi
+%%% <<<<< [解答] <<<<<
 
 %%%--------------------
 \topic{２．保全度}
 
 保全度$M(t)$の装置について，以下の問いに答えなさい．
 
-\begin{enumerate}
-      %%% ----- [設問] -----
-      \item 保全密度関数を定義しなさい．
-      \item 修理率を定義しなさい．
-      \item MTTRとはどのような概念か．説明しなさい．
-      \item MTTRを求めなさい．
-      \item アベイラビリティとはどのような概念か．説明しなさい．
-      \item 保全が理想的な場合のアベイラビリティを示しなさい．なお，その際使用する記号は定義すること．
-      %%% >>>>> [解答] >>>>>
-      \ifshowsolve 　\\\vspace*{1ex} \framebox[\textwidth]{\begin{minipage}{\textwidth}
-      %%%
-      [解答]
+%%% ----- [設問] -----
+  \begin{enumerate}
+    \item 保全密度関数を定義しなさい．
+    \item 修理率を定義しなさい．
+    \item MTTRとはどのような概念か．説明しなさい．
+    \item MTTRを求めなさい．
+    \item アベイラビリティとはどのような概念か．説明しなさい．
+    \item 保全が理想的な場合のアベイラビリティを示しなさい．なお，その際使用する記号は定義すること．
+  \end{enumerate}
 
-      %%%
-      \end{minipage}} \fi % \vspace*{1ex} \fi
-      %%% <<<<< [解答] <<<<<
-\end{enumerate}
+%%% >>>>> [解答] >>>>>
+\ifshowsolve 　\\\vspace*{1ex} \framebox[\textwidth]{\begin{minipage}{\textwidth}
+%%%
+[解答](AIの解答．未確認)
+  \begin{enumerate}
+    \item 保全密度関数$m(t)$は、単位時間当たりの修理完了率を表す．
+          \[
+            m(t) = \frac{dM(t)}{dt}
+          \]
+    \item 修理率$\mu(t)$は、$t$までに故障していたものが、次の単位時間内に修理が完了する確率を表す．
+          \[
+            \mu(t) = \frac{m(t)}{1-M(t)}
+          \]
+    \item MTTR（平均修理時間）は、修理に要する時間の平均値を表す．
+          \[
+            \text{MTTR} = \int_0^\infty t \mu(t) dt \tag{4.34}
+          \]
+    \item MTTRを求めるには、与えられた保全密度関数$m(t)$を用いて積分計算を行う．
+          \[
+            \text{MTTR} = \int_0^\infty t \mu(t) dt
+          \]
+    \item アベイラビリティは、所定の使用時要件の下で、既定の時間$t$において、要求機能を維持している確率を表す．
+          \[
+            A(t) = \frac{\mu}{\lambda + \mu} + \frac{\lambda}{\lambda + \mu}\exp\{ (-\lambda+\mu)t \} \tag{4.39}
+          \]
+    \item 保全が理想的な場合のアベイラビリティは、MTBF（平均故障間隔）とMTTRを用いて次のように表される．
+          \[
+            A = \frac{MTBF}{MTBF + MTTR} \tag{4.38}
+          \]
+  \end{enumerate}
+%%%
+\end{minipage}} \fi % \vspace*{1ex} \fi
+%%% <<<<< [解答] <<<<<
