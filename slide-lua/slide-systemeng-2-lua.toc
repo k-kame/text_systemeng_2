@@ -18,8 +18,8 @@
 \contentsline {subsection}{\numberline {3.3}窓口が複数個の待ち行列}{74}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}待ち行列のシミュレーション}{85}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}課題：待ち行列}{88}{subsection.3.5}%
-\contentsline {section}{\numberline {4}システムの信頼性・保全性・安全性}{90}{section.4}%
-\contentsline {subsection}{\numberline {4.1}システムの信頼性}{90}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}システムの保全性}{107}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}システムの安全性}{118}{subsection.4.3}%
-\contentsline {section}{\numberline {5}動的モデル解析}{118}{section.5}%
+\contentsline {section}{\numberline {4}システムの信頼性・保全性・安全性}{89}{section.4}%
+\contentsline {subsection}{\numberline {4.1}システムの信頼性}{89}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}システムの保全性}{104}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}システムの安全性}{112}{subsection.4.3}%
+\contentsline {section}{\numberline {5}動的モデル解析}{112}{section.5}%
